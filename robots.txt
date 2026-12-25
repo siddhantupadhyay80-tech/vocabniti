@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://siddhantupadhyay80-tech.github.io/vocabniti/sitemap.xml
