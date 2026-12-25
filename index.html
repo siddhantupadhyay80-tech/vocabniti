@@ -641,6 +641,60 @@ try {
     .foot-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
+  .auth-pill-btn {
+    background: var(--bg-elev);
+    color: var(--text);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.44rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    max-inline-size: 210px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .auth-pill-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .auth-pill-btn.is-signed-in { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok); }
+  .admin-pill-link {
+    text-decoration: none;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.44rem 0.85rem;
+    font-size: 0.86rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .admin-pill-link[hidden] { display: none; }
+  .account-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-soft);
+    border: 1.5px solid var(--border-strong);
+  }
+  .account-box[hidden], #proBuyBox[hidden], #proActiveBox[hidden] { display: none; }
+  .google-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ffffff;
+    color: #1f2937;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 0.56rem 1.15rem;
+    font-size: 0.94rem;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+  }
+  .google-btn:hover { background: #f8fafc; border-color: #4f46e5; }
+  .field-hint { font-size: 0.84rem; color: var(--text-muted); margin: 0; }
+  input:user-invalid { border-color: var(--bad) !important; }
   .pro-pill-btn {
     background: linear-gradient(135deg, #f59e0b, #ea580c);
     color: #ffffff;
@@ -803,6 +857,8 @@ try {
     </div>
     <div class="header-actions">
       <span class="progress-pill" id="headerProgress" aria-live="polite">✅ 0/180</span>
+      <button type="button" class="auth-pill-btn" id="authPillBtn">🔑 Sign In</button>
+      <a class="admin-pill-link" id="adminLinkBtn" href="admin.html" hidden>🛠️ Admin</a>
       <button type="button" class="pro-pill-btn" id="proTriggerBtn">👑 Unlock Pro ₹39</button>
       <button type="button" class="icon-btn" id="fullscreenBtn" aria-pressed="false">⛶ Full Screen</button>
       <button type="button" class="icon-btn" id="openSettingsBtn">⚙️ Settings</button>
@@ -819,7 +875,7 @@ try {
     <article class="stat-tile"><div class="stat-top"><span>🔁 Revise Needed</span><span id="statStar">⭐ 0</span></div><div class="stat-value" id="statRevise">0</div><div class="mini-bar"><span class="bar-ok" id="barOverall" style="inline-size:0%"></span></div></article>
   </section>
 
-  <div class="pro-notice-strip" id="proNoticeStrip"><span>🎁 <strong>Free Access:</strong> Day 1 ke poore <strong>60 cards</strong> + Day 2 &amp; Day 3 ke <strong>5-5 cards/section</strong> (100 Cards Total) FREE! Baaki <strong>80 Pro Cards</strong> sirf <strong>₹39</strong> me unlock karein.</span><div class="btn-row"><button type="button" class="pro-pill-btn" id="bannerProBtn">🔓 Unlock All ₹39</button></div></div>
+  <div class="pro-notice-strip" id="proNoticeStrip"><span>🎁 <strong>Free Access:</strong> Day 1 ke <strong>60 cards</strong> + Day 2–3 ke <strong>5-5 cards/section</strong> (100 Cards Total) FREE! <strong>Google Login + ₹39</strong> me sabhi 80 Pro Cards har phone par hamesha ke liye kholein.</span><div class="btn-row"><button type="button" class="pro-pill-btn" id="bannerProBtn">🔓 Unlock All ₹39</button></div></div>
 
   <div class="tabs-wrapper">
     <div class="tablist" focusgroup="tablist nomemory" aria-label="Vocabulary sections">
@@ -962,41 +1018,63 @@ try {
     <form method="dialog"><button type="submit" class="icon-btn" value="close" autofocus>✖ Close</button></form>
   </div>
   <div class="dlg-body">
+    <section class="account-box" id="proSignedOutBox" aria-label="Google sign in">
+      <div style="flex:1;min-width:220px;">
+        <h2 style="margin:0 0 0.25rem;font-size:1.05rem;">Step 1: Google se Login Karein</h2>
+        <p class="field-hint">Aapka ₹39 Pro Pass aapke Gmail se hamesha ke liye judega — phone badle ya browser clear ho, access kabhi nahi jayega!</p>
+      </div>
+      <button type="button" class="google-btn" id="googleSignInBtn">🔵 Continue with Google</button>
+    </section>
+
+    <section class="account-box" id="proSignedInBox" hidden aria-label="Signed in account">
+      <div>
+        <div style="font-size:0.84rem;color:var(--ok);font-weight:800;">✅ Signed in Account</div>
+        <div id="proUserEmailText" style="font-weight:800;font-size:0.98rem;word-break:break-all;"></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="icon-btn" id="refreshProBtn">🔄 Sync Pro</button>
+        <button type="button" class="icon-btn" id="signOutBtn">🚪 Sign Out</button>
+      </div>
+    </section>
+    <p id="authStatusMsg" role="status" style="font-size:0.88rem;font-weight:700;margin:0;color:var(--brand);"></p>
+
     <div id="proBuyBox" style="display:flex;flex-direction:column;gap:0.9rem;">
       <section class="pro-price-hero">
         <div>
-          <h2 style="margin:0 0 0.25rem;font-size:1.15rem;">Unlock All 180+ Cards &amp; Daily Batches</h2>
-          <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Day 1 (60 cards) + har naye din ke 5 cards/section hamesha FREE! Baki sab <strong>₹39</strong> me unlock karein.</p>
+          <h2 style="margin:0 0 0.25rem;font-size:1.15rem;">Unlock All 180+ Cards Forever</h2>
+          <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Day 1 (60 cards) + har din ke 5 cards/section FREE! Baaki sabhi locked cards <strong>₹39</strong> one-time me.</p>
         </div>
         <div class="pro-price-tag">₹39</div>
       </section>
       <section class="dlg-section">
-        <h2>✨ Pro Pass Me Kya Milega?</h2>
-        <ul style="margin:0;padding-inline-start:1.2rem;display:flex;flex-direction:column;gap:0.35rem;font-size:0.93rem;">
-          <li><strong>All 80 Locked Pro Cards Open</strong> (Day 2, Day 3 &amp; aane wale har din ke cards)</li>
-          <li><strong>100% Copyright-Free Dual Visuals</strong> (Custom Cartoon SVG + Memory Flowchart)</li>
-          <li><strong>Full SSC Trap Hunter + Rapid Swipe Sprint</strong> sabhi words par</li>
-          <li>One-time pocket-friendly study pass — koi monthly subscription nahi!</li>
+        <h2>✨ Pro Pass Features</h2>
+        <ul style="margin:0;padding-inline-start:1.2rem;display:flex;flex-direction:column;gap:0.32rem;font-size:0.92rem;">
+          <li><strong>Account Synced Forever:</strong> Koi password nahi, har device par automatic unlock</li>
+          <li><strong>Zero Key-Sharing:</strong> Har 1-Time Code sirf aapke Gmail par bind hota hai</li>
+          <li><strong>All 80+ Locked Pro Cards + Future Days Open</strong></li>
+          <li><strong>Full SSC Trap Hunter + Rapid Swipe Sprint</strong></li>
         </ul>
         <div class="btn-row" style="margin-top:0.35rem;">
-          <a id="proPayLinkBtn" class="pro-pill-btn" style="text-decoration:none;display:inline-flex;align-items:center;" target="_blank" rel="noopener noreferrer">💳 Pay ₹39 &amp; Get Pro Key →</a>
+          <a id="proPayLinkBtn" class="pro-pill-btn" style="text-decoration:none;display:inline-flex;align-items:center;" target="_blank" rel="noopener noreferrer">💳 Pay ₹39 &amp; Get Pro →</a>
         </div>
         <p id="proPayHint" style="font-size:0.86rem;font-weight:700;color:var(--brand);margin:0;"></p>
       </section>
       <section class="dlg-section">
-        <h2>🔑 Pehle Se Pro Key Hai? Yahan Daalein:</h2>
-        <form id="proKeyForm" class="btn-row">
-          <label for="proKeyInput" class="sr-only">Enter Pro Pass Key</label>
-          <input id="proKeyInput" type="text" required autocomplete="off" placeholder="Enter Pro Pass Key" style="flex:1;min-width:190px;padding:0.55rem 0.8rem;border-radius:10px;border:1.5px solid var(--border-strong);background:var(--bg-elev);font-weight:700;text-transform:uppercase;">
-          <button type="submit" class="btn-primary">✅ Activate Pro</button>
+        <h2>🎟️ Step 2: Unique Pro Code Redeem Karein</h2>
+        <form id="proKeyForm" class="btn-row" novalidate>
+          <label for="proKeyInput" class="sr-only">Unique Pro Redeem Code</label>
+          <input id="proKeyInput" name="redeemCode" type="text" required autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. VN-XXXX-XXXX" style="flex:1;min-width:190px;padding:0.55rem 0.8rem;border-radius:10px;border:1.5px solid var(--border-strong);background:var(--bg-elev);font-weight:700;text-transform:uppercase;">
+          <button type="submit" id="redeemSubmitBtn" class="btn-primary">✅ Activate Pro</button>
         </form>
+        <p class="field-hint">Agar Admin ne aapka Gmail direct approve kiya hai to upar <strong>🔄 Sync Pro</strong> dabayein.</p>
         <p id="proKeyMsg" role="status" style="font-size:0.9rem;font-weight:700;margin:0;"></p>
       </section>
     </div>
     <div id="proActiveBox" hidden>
       <section class="dlg-section" style="border-color:var(--ok-border);background:var(--ok-bg);">
         <h2>🎉 Aapka VocabNiti Pro Pass Active Hai!</h2>
-        <p>Sabhi 180 cards, Dual Visuals, SSC Trap Hunter aur Rapid Sprint ab 100% unlocked hain. All the best for SSC! 🚀</p>
+        <p style="margin:0;">Account: <strong id="proActiveEmailText"></strong> (<span id="proActiveSourceText">Lifetime Pro</span>)</p>
+        <p style="margin:0;">Sabhi 180 cards, Dual Visuals, SSC Trap Hunter aur Rapid Sprint ab 100% unlocked hain — kisi bhi phone par isi Google ID se login karne par automatic khulenge! 🚀</p>
       </section>
     </div>
   </div>
@@ -7339,10 +7417,9 @@ const STORE_KEYS = {
   "custom": "vocabniti_custom_v1",
   "theme": "vocabniti_theme",
   "fontScale": "vocabniti_fontScale",
-  "quiz": "vocabniti_quiz_v1",
-  "pro": "vocabniti_pro_v1"
+  "quiz": "vocabniti_quiz_v1"
 };
-const PRO_SETTINGS = {"priceInr":39,"freePerCatAfterDay1":5,"paymentUrl":"","validKeyHashes":[3082632159,738763612,2526431683,1859754156],"lockedIds":["ows-018","ows-019","ows-020","ows-021","ows-022","ows-023","ows-024","ows-028","ows-029","ows-030","idiom-018","idiom-019","idiom-020","idiom-021","idiom-022","idiom-023","idiom-024","idiom-028","idiom-029","idiom-030","prep-018","prep-019","prep-020","prep-021","prep-022","prep-023","prep-024","prep-028","prep-029","prep-030","pv-018","pv-019","pv-020","pv-021","pv-022","pv-023","pv-024","pv-028","pv-029","pv-030","ows-036","ows-037","ows-038","ows-039","ows-040","ows-041","ows-042","ows-043","ows-044","ows-045","idiom-036","idiom-037","idiom-038","idiom-039","idiom-040","idiom-041","idiom-042","idiom-043","idiom-044","idiom-045","prep-036","prep-037","prep-038","prep-039","prep-040","prep-041","prep-042","prep-043","prep-044","prep-045","pv-036","pv-037","pv-038","pv-039","pv-040","pv-041","pv-042","pv-043","pv-044","pv-045"]};
+const PRO_SETTINGS = {"priceInr":39,"freePerCatAfterDay1":5,"paymentUrl":"","adminEmail":"sachchidanandupadhyay215@gmail.com","lockedIds":["ows-018","ows-019","ows-020","ows-021","ows-022","ows-023","ows-024","ows-028","ows-029","ows-030","idiom-018","idiom-019","idiom-020","idiom-021","idiom-022","idiom-023","idiom-024","idiom-028","idiom-029","idiom-030","prep-018","prep-019","prep-020","prep-021","prep-022","prep-023","prep-024","prep-028","prep-029","prep-030","pv-018","pv-019","pv-020","pv-021","pv-022","pv-023","pv-024","pv-028","pv-029","pv-030","ows-036","ows-037","ows-038","ows-039","ows-040","ows-041","ows-042","ows-043","ows-044","ows-045","idiom-036","idiom-037","idiom-038","idiom-039","idiom-040","idiom-041","idiom-042","idiom-043","idiom-044","idiom-045","prep-036","prep-037","prep-038","prep-039","prep-040","prep-041","prep-042","prep-043","prep-044","prep-045","pv-036","pv-037","pv-038","pv-039","pv-040","pv-041","pv-042","pv-043","pv-044","pv-045"]};
 const PRO_LOCKED_SET = new Set(PRO_SETTINGS.lockedIds);
 const SR_STEPS = [1, 3, 7, 15, 30];
 
@@ -7366,18 +7443,10 @@ const CAT_META = {
 
 function getAllItems() { return [...VOCAB_DATA, ...customCards]; }
 
-let isProUnlocked = (() => {
-  try { return localStorage.getItem(STORE_KEYS.pro) === "1"; } catch (_) { return false; }
-})();
-
-function hashProKey(str) {
-  let h = 2166136261 >>> 0;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619) >>> 0;
-  }
-  return h >>> 0;
-}
+let isProUnlocked = false;
+let currentAuthUser = null;
+let isAdminUser = false;
+let proSourceLabel = "";
 
 function isCardLocked(item) {
   if (!item || isProUnlocked) return false;
@@ -7386,22 +7455,66 @@ function isCardLocked(item) {
 
 function syncProUI() {
   const pill = document.getElementById("proTriggerBtn");
+  const authPill = document.getElementById("authPillBtn");
+  const adminLink = document.getElementById("adminLinkBtn");
   const strip = document.getElementById("proNoticeStrip");
+  const signedOutBox = document.getElementById("proSignedOutBox");
+  const signedInBox = document.getElementById("proSignedInBox");
+  const buyBox = document.getElementById("proBuyBox");
+  const activeBox = document.getElementById("proActiveBox");
+  const emailLabel = document.getElementById("proUserEmailText");
+  const activeEmailLabel = document.getElementById("proActiveEmailText");
+  const activeSourceLabel = document.getElementById("proActiveSourceText");
+
   if (pill) {
     pill.textContent = isProUnlocked ? "👑 Pro Active" : `👑 Unlock Pro ₹${PRO_SETTINGS.priceInr}`;
     pill.classList.toggle("is-active", isProUnlocked);
   }
+  if (authPill) {
+    if (currentAuthUser) {
+      const shortName = (currentAuthUser.displayName || currentAuthUser.email || "User").split(" ")[0];
+      authPill.textContent = `👤 ${shortName}`;
+      authPill.classList.add("is-signed-in");
+      authPill.title = currentAuthUser.email || "";
+    } else {
+      authPill.textContent = "🔑 Sign In";
+      authPill.classList.remove("is-signed-in");
+      authPill.title = "Google se login karein";
+    }
+  }
+  if (adminLink) adminLink.hidden = !isAdminUser;
   if (strip) strip.hidden = isProUnlocked;
+  if (signedOutBox) signedOutBox.hidden = Boolean(currentAuthUser);
+  if (signedInBox) signedInBox.hidden = !currentAuthUser;
+  if (emailLabel && currentAuthUser) emailLabel.textContent = currentAuthUser.email || "";
+  if (buyBox) buyBox.hidden = isProUnlocked;
+  if (activeBox) activeBox.hidden = !isProUnlocked;
+  if (activeEmailLabel && currentAuthUser) activeEmailLabel.textContent = currentAuthUser.email || "";
+  if (activeSourceLabel) activeSourceLabel.textContent = isAdminUser ? "Creator Admin Access" : (proSourceLabel === "code" ? "Unique Pro Code Redeemed" : "Admin Verified Lifetime Pro (₹39)");
 }
+
+window.__vnOnAuthProUpdate = function(payload) {
+  const prevUnlocked = isProUnlocked;
+  currentAuthUser = payload.user || null;
+  isProUnlocked = Boolean(payload.isPro);
+  isAdminUser = Boolean(payload.isAdmin);
+  proSourceLabel = payload.source || "";
+  syncProUI();
+  updateStatsUI();
+  renderAllVocabGrids();
+  if (uiState.activeTab === "quiz") renderNextQuizQuestion();
+  if (!prevUnlocked && isProUnlocked && payload.fromAction) {
+    showToast("👑 VocabNiti Pro Unlocked! Sabhi 180 cards khul gaye!");
+  }
+};
 
 function openProModal() {
   const dlg = document.getElementById("proDialog");
   const msg = document.getElementById("proKeyMsg");
-  const activeBox = document.getElementById("proActiveBox");
-  const buyBox = document.getElementById("proBuyBox");
+  const authMsg = document.getElementById("authStatusMsg");
   if (msg) msg.textContent = "";
-  if (activeBox) activeBox.hidden = !isProUnlocked;
-  if (buyBox) buyBox.hidden = isProUnlocked;
+  if (authMsg) authMsg.textContent = "";
+  syncProUI();
   const payBtn = document.getElementById("proPayLinkBtn");
   if (payBtn) {
     if (PRO_SETTINGS.paymentUrl) {
@@ -7411,32 +7524,29 @@ function openProModal() {
       payBtn.href = "contact.html";
       payBtn.onclick = (e) => {
         e.preventDefault();
-        document.getElementById("proPayHint").textContent = "💳 Payment link setup chal raha hai — tab tak Contact page ya owner se Pro Key lekar neeche daalein!";
+        const hintEmail = currentAuthUser ? ` Apni Gmail (${currentAuthUser.email}) ya Unique Code ke liye Contact/Admin se pay karein.` : " Pehle upar Google Sign-In karein, phir pay karke Unique Code daalein ya Admin ko Gmail bhejein.";
+        document.getElementById("proPayHint").textContent = "💳 Payment link jaldi add hoga —" + hintEmail;
       };
     }
   }
   dlg.showModal();
 }
 
-function activateProKey(rawKey) {
-  const clean = String(rawKey || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
-  const msgEl = document.getElementById("proKeyMsg");
-  if (!clean) {
-    msgEl.textContent = "⚠️ Pehle apna Pro Pass Key daalein.";
+async function handleGoogleLoginClick(openModalAfter = false) {
+  const authMsg = document.getElementById("authStatusMsg");
+  if (!window.__vnAuthActions) {
+    if (authMsg) authMsg.textContent = "⏳ Login system load ho raha hai, 2 second baad try karein.";
+    openProModal();
     return;
   }
-  if (PRO_SETTINGS.validKeyHashes.includes(hashProKey(clean))) {
-    isProUnlocked = true;
-    try { localStorage.setItem(STORE_KEYS.pro, "1"); } catch (_) {}
-    syncProUI();
-    updateStatsUI();
-    renderAllVocabGrids();
-    if (uiState.activeTab === "quiz") renderNextQuizQuestion();
-    msgEl.textContent = "🎉 Pro Pass Activated! Sabhi 180 cards aur full quizzes khul gaye hain!";
-    showToast("👑 VocabNiti Pro Unlocked! Enjoy all cards!");
-    setTimeout(() => { const d = document.getElementById("proDialog"); if (d.open) d.close(); }, 900);
-  } else {
-    msgEl.textContent = "❌ Invalid Pro Key. Sahi key check karke dubara try karein.";
+  if (authMsg) authMsg.textContent = "⏳ Google Sign-In khul raha hai...";
+  try {
+    await window.__vnAuthActions.signInWithGoogle();
+    if (authMsg) authMsg.textContent = "✅ Login successful!";
+    if (openModalAfter && !document.getElementById("proDialog").open) openProModal();
+  } catch (err) {
+    if (authMsg) authMsg.textContent = err && err.message ? err.message : "❌ Login cancel ya block hua — popup allow karke dubara try karein.";
+    if (!document.getElementById("proDialog").open) openProModal();
   }
 }
 
@@ -8377,11 +8487,53 @@ renderAllVocabGrids();
 renderRootGalaxy();
 renderPhrasalGalaxy("PUT");
 syncProUI();
+document.getElementById("authPillBtn").addEventListener("click", () => {
+  if (currentAuthUser) openProModal();
+  else handleGoogleLoginClick(true);
+});
 document.getElementById("proTriggerBtn").addEventListener("click", openProModal);
 document.getElementById("bannerProBtn").addEventListener("click", openProModal);
-document.getElementById("proKeyForm").addEventListener("submit", e => {
+document.getElementById("googleSignInBtn").addEventListener("click", () => handleGoogleLoginClick(false));
+document.getElementById("signOutBtn").addEventListener("click", async () => {
+  if (window.__vnAuthActions) {
+    await window.__vnAuthActions.signOutUser();
+    document.getElementById("authStatusMsg").textContent = "👋 Signed out successfully.";
+  }
+});
+document.getElementById("refreshProBtn").addEventListener("click", async () => {
+  const authMsg = document.getElementById("authStatusMsg");
+  if (!window.__vnAuthActions) return;
+  authMsg.textContent = "⏳ Status check ho raha hai...";
+  try {
+    const active = await window.__vnAuthActions.refreshProStatus();
+    authMsg.textContent = active ? "🎉 Pro Pass Active mil gaya!" : "ℹ️ Abhi Free plan active hai. Admin approve karein ya Code daalein.";
+  } catch (err) {
+    authMsg.textContent = err.message || "❌ Sync failed.";
+  }
+});
+document.getElementById("proKeyForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  activateProKey(document.getElementById("proKeyInput").value);
+  const input = document.getElementById("proKeyInput");
+  const msgEl = document.getElementById("proKeyMsg");
+  const btn = document.getElementById("redeemSubmitBtn");
+  if (!window.__vnAuthActions) {
+    msgEl.textContent = "⏳ Auth system load ho raha hai, ek second...";
+    return;
+  }
+  btn.disabled = true;
+  msgEl.textContent = "⏳ Code verify ho raha hai...";
+  try {
+    const res = await window.__vnAuthActions.redeemCode(input.value);
+    msgEl.textContent = res === "already-yours" ? "✅ Ye code pehle se aapke account par active hai!" : "🎉 Pro Pass Activated Forever on your Gmail!";
+    input.value = "";
+    setTimeout(() => { const d = document.getElementById("proDialog"); if (d.open) d.close(); }, 950);
+  } catch (err) {
+    msgEl.textContent = err && err.message ? err.message : "❌ Activation failed.";
+    if (!currentAuthUser) document.getElementById("googleSignInBtn").focus();
+    else input.focus();
+  } finally {
+    btn.disabled = false;
+  }
 });
 try {
   const qp = new URLSearchParams(window.location.search);
@@ -8389,6 +8541,124 @@ try {
   if (tBtn) selectTab(tBtn);
   if (qp.get("unlock") === "1" && !isProUnlocked) openProModal();
 } catch (_) {}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {"apiKey":"AIzaSyC72PkI-OTJZUBRBOy55a_6DBPCItSVj_0","authDomain":"vocabniti.firebaseapp.com","projectId":"vocabniti","storageBucket":"vocabniti.firebasestorage.app","messagingSenderId":"60846312309","appId":"1:60846312309:web:575e50f64177f1752ce13c","measurementId":"G-0L96VKTH4J"};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+
+async function checkProForUser(user, fromAction = false) {
+  if (!user) {
+    window.__vnOnAuthProUpdate({ user: null, isPro: false, isAdmin: false, source: "", fromAction });
+    return false;
+  }
+  const emailLower = (user.email || "").trim().toLowerCase();
+  if (emailLower === PRO_SETTINGS.adminEmail && user.emailVerified) {
+    window.__vnOnAuthProUpdate({ user, isPro: true, isAdmin: true, source: "admin-owner", fromAction });
+    return true;
+  }
+  try {
+    const snap = await getDoc(doc(db, "pro_grants", emailLower));
+    const isPro = snap.exists() && snap.data().active === true;
+    const source = isPro ? (snap.data().source || "admin") : "";
+    window.__vnOnAuthProUpdate({ user, isPro, isAdmin: false, source, fromAction });
+    return isPro;
+  } catch (err) {
+    console.warn("Pro check status:", err && err.code ? err.code : err);
+    window.__vnOnAuthProUpdate({ user, isPro: false, isAdmin: false, source: "", error: err, fromAction });
+    return false;
+  }
+}
+
+getRedirectResult(auth).catch(() => {});
+onAuthStateChanged(auth, (user) => { checkProForUser(user, false); });
+
+window.__vnAuthActions = {
+  async signInWithGoogle() {
+    try {
+      const cred = await signInWithPopup(auth, provider);
+      return await checkProForUser(cred.user, true);
+    } catch (err) {
+      if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
+        await signInWithRedirect(auth, provider);
+        return false;
+      }
+      if (err && err.code === "auth/popup-closed-by-user") {
+        throw new Error("⚠️ Login popup band ho gaya — dubara click karein.");
+      }
+      throw new Error("❌ Login error: " + (err && err.message ? err.message : "Failed"));
+    }
+  },
+  async signOutUser() {
+    await signOut(auth);
+  },
+  async refreshProStatus() {
+    if (!auth.currentUser) throw new Error("Pehle Google Login karein.");
+    return await checkProForUser(auth.currentUser, true);
+  },
+  async redeemCode(rawCode) {
+    const user = auth.currentUser;
+    if (!user || !user.email) {
+      throw new Error("⚠️ Pehle Step 1 me 'Continue with Google' se login karein!");
+    }
+    if (!user.emailVerified) {
+      throw new Error("⚠️ Google account email verified hona zaroori hai.");
+    }
+    const code = String(rawCode || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    if (code.length < 6) {
+      throw new Error("⚠️ Valid Unique Code daalein (e.g. VN-XXXX-XXXX).");
+    }
+    const emailLower = user.email.trim().toLowerCase();
+    const codeRef = doc(db, "redeem_codes", code);
+    let codeSnap;
+    try {
+      codeSnap = await getDoc(codeRef);
+    } catch (err) {
+      if (err && err.code === "permission-denied") {
+        throw new Error("⚠️ Database Rules abhi Firebase Console me publish nahi hui hain — Admin check karein.");
+      }
+      throw err;
+    }
+    if (!codeSnap.exists()) {
+      throw new Error("❌ Invalid Code — ye code exist nahi karta.");
+    }
+    const data = codeSnap.data();
+    if (data.used === true) {
+      if (data.usedByEmail === emailLower) {
+        await checkProForUser(user, true);
+        return "already-yours";
+      }
+      throw new Error(`🚫 Ye code (${code}) pehle hi kisi aur account par use ho chuka hai!`);
+    }
+    const batch = writeBatch(db);
+    batch.update(codeRef, {
+      used: true,
+      usedByUid: user.uid,
+      usedByEmail: emailLower,
+      usedAt: serverTimestamp()
+    });
+    batch.set(doc(db, "pro_grants", emailLower), {
+      email: emailLower,
+      uid: user.uid,
+      active: true,
+      plan: "lifetime39",
+      source: "code",
+      codeUsed: code,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    await batch.commit();
+    await checkProForUser(user, true);
+    return "redeemed";
+  }
+};
 </script>
 </body>
 </html>

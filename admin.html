@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Creator Admin Dashboard | VocabNiti</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+    --bg: light-dark(#f2f5fb, #0b1020);
+    --bg-elev: light-dark(#ffffff, #141c30);
+    --bg-soft: light-dark(#eef2f8, #1c2744);
+    --border: light-dark(#d8e0ec, #2f3e60);
+    --text: light-dark(#0f172a, #f1f5f9);
+    --text-muted: light-dark(#3b4a62, #cbd5e1);
+    --brand: light-dark(#4338ca, #a5b4fc);
+    --brand-solid: #4f46e5;
+    --ok: light-dark(#15803d, #86efac);
+    --ok-bg: light-dark(#dcfce7, #10321f);
+    --bad: light-dark(#b91c1c, #fca5a5);
+    --bad-bg: light-dark(#fee2e2, #3c1419);
+    --warn-bg: light-dark(#fef3c7, #3b2307);
+    --warn-border: light-dark(#f59e0b, #b45309);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.55; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  .top-bar { background: var(--bg-elev); border-block-end: 1.5px solid var(--border); position: sticky; top: 0; z-index: 20; }
+  .top-inner { max-width: 1200px; margin-inline: auto; padding: 0.8rem 1.15rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .brand-link { font-size: 1.18rem; font-weight: 800; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .page-wrap { max-width: 1200px; margin-inline: auto; padding: 1.4rem 1.15rem 3rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .card { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 18px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
+  .rules-alert { background: var(--warn-bg); border-color: var(--warn-border); }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem; }
+  .stat-tile { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 16px; padding: 1rem 1.15rem; }
+  .stat-label { font-size: 0.86rem; font-weight: 700; color: var(--text-muted); }
+  .stat-val { font-size: 1.75rem; font-weight: 900; margin-block-start: 0.25rem; color: var(--brand); }
+  .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1.1rem; }
+  .field { display: flex; flex-direction: column; gap: 0.35rem; }
+  label { font-weight: 700; font-size: 0.9rem; }
+  input, select, textarea {
+    font: inherit; font-size: max(1rem, 1em); padding: 0.62rem 0.8rem; min-block-size: 46px;
+    border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg-soft); color: var(--text);
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-solid); outline-offset: 2px; }
+  :is(input:user-invalid, select:user-invalid) { border-color: var(--bad); }
+  .error-msg { display: none; color: var(--bad); font-size: 0.85rem; font-weight: 700; }
+  input:user-invalid + .error-msg { display: block; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+  button, .btn-link {
+    font: inherit; cursor: pointer; border-radius: 999px; min-block-size: 44px; padding: 0.52rem 1.05rem;
+    font-weight: 800; font-size: 0.92rem; border: 1.5px solid var(--border); background: var(--bg-soft); color: var(--text);
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  }
+  .btn-primary { background: var(--brand-solid); color: #fff; border-color: transparent; }
+  .btn-pro { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-color: transparent; }
+  .btn-danger { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); padding: 0.35rem 0.8rem; min-block-size: 36px; font-size: 0.84rem; }
+  .btn-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); padding: 0.35rem 0.8rem; min-block-size: 36px; font-size: 0.84rem; }
+  .btn-sm { padding: 0.35rem 0.8rem; min-block-size: 36px; font-size: 0.84rem; }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+  .google-btn { background: #fff; color: #1e293b; border: 1.5px solid #cbd5e1; }
+  .table-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+  .table-wrapper { overflow: auto; max-inline-size: 100%; max-block-size: 460px; container-type: inline-size; border: 1.5px solid var(--border); border-radius: 14px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
+  thead th { position: sticky; inset-block-start: 0; z-index: 2; background: var(--bg-soft); padding: 0.7rem 0.85rem; text-align: left; border-block-end: 1.5px solid var(--border); white-space: nowrap; }
+  tbody td, tbody th { padding: 0.65rem 0.85rem; border-block-end: 1px solid var(--border); vertical-align: middle; text-align: left; }
+  tbody th { font-weight: 700; word-break: break-all; }
+  .pill { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+  .pill-ok { background: var(--ok-bg); color: var(--ok); }
+  .pill-warn { background: var(--warn-bg); color: light-dark(#92400e, #fcd34d); }
+  .pill-bad { background: var(--bad-bg); color: var(--bad); }
+  pre.rules-pre { background: var(--bg-soft); padding: 0.85rem; border-radius: 12px; overflow: auto; max-block-size: 260px; font-size: 0.82rem; border: 1px solid var(--border); margin: 0; }
+  @container (width < 640px) {
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { margin-block-end: 0.85rem; border: 1.5px solid var(--border); border-radius: 12px; background: var(--bg-elev); }
+    tbody th { background: var(--bg-soft); border-radius: 10px 10px 0 0; }
+    tbody td:nth-child(2)::before { content: attr(data-col-label) ": "; font-weight: 800; color: var(--text-muted); }
+    tbody td:nth-child(3)::before { content: attr(data-col-label) ": "; font-weight: 800; color: var(--text-muted); }
+    tbody td:nth-child(4)::before { content: attr(data-col-label) ": "; font-weight: 800; color: var(--text-muted); }
+    tbody td:nth-child(5)::before { content: attr(data-col-label) ": "; font-weight: 800; color: var(--text-muted); }
+  }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand-link" href="./">🧠 <span>VocabNiti Admin</span></a>
+    <div class="btn-row">
+      <a class="btn-link" href="./">← Visual Lab App</a>
+      <span id="adminWhoPill" style="font-size:0.86rem;font-weight:700;color:var(--text-muted);"></span>
+      <button type="button" id="adminSignOutBtn" hidden>🚪 Sign Out</button>
+    </div>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <section id="adminAuthGate" class="card" style="max-width:560px;margin-inline:auto;text-align:center;">
+    <h1 style="margin:0;font-size:1.5rem;">🛡️ VocabNiti Creator Admin</h1>
+    <p id="adminGateMsg" style="margin:0;color:var(--text-muted);">Sirf Admin Gmail (<strong>sachchidanandupadhyay215@gmail.com</strong>) se Google Sign-In karke students ko ₹39 Pro approve karein ya 1-Time Codes generate karein.</p>
+    <div class="btn-row" style="justify-content:center;">
+      <button type="button" class="google-btn" id="adminLoginBtn">🔵 Sign In with Google (Admin)</button>
+      <button type="button" id="gateSignOutBtn" hidden>🚪 Switch Account</button>
+    </div>
+  </section>
+
+  <div id="adminDashboard" hidden style="display:flex;flex-direction:column;gap:1.2rem;">
+    <section id="rulesAlertCard" class="card rules-alert" hidden>
+      <h2 style="margin:0;font-size:1.15rem;">⚠️ Firestore Security Rules Publish Karein (Sirf 1 Baar!)</h2>
+      <p style="margin:0;">Firebase Console me abhi security rules publish nahi hui hain. Niche wala code copy karke Firebase Console → Firestore → Rules me paste &amp; Publish karein:</p>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="copyRulesAlertBtn">📋 Copy Security Rules</button>
+        <a class="btn-link btn-pro" target="_blank" rel="noopener noreferrer" href="https://console.firebase.google.com/project/vocabniti/firestore/rules">🔗 Open Firebase Rules Page →</a>
+        <button type="button" id="recheckConnBtn">🔄 Recheck Connection</button>
+      </div>
+      <pre class="rules-pre">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null &amp;&amp; request.auth.token.email_verified == true;
+    }
+    function userEmail() {
+      return request.auth.token.email.lower();
+    }
+    function isAdmin() {
+      return isSignedIn() &amp;&amp; userEmail() == &quot;sachchidanandupadhyay215@gmail.com&quot;;
+    }
+
+    match /pro_grants/{emailLower} {
+      allow get: if isAdmin() || (isSignedIn() &amp;&amp; userEmail() == emailLower);
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+      allow create, update: if isSignedIn()
+        &amp;&amp; userEmail() == emailLower
+        &amp;&amp; request.resource.data.active == true
+        &amp;&amp; request.resource.data.uid == request.auth.uid
+        &amp;&amp; request.resource.data.email == emailLower
+        &amp;&amp; request.resource.data.source == &quot;code&quot;
+        &amp;&amp; request.resource.data.codeUsed is string
+        &amp;&amp; exists(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed))
+        &amp;&amp; get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.used == false
+        &amp;&amp; getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.used == true
+        &amp;&amp; getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.usedByUid == request.auth.uid
+        &amp;&amp; getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.usedByEmail == emailLower;
+    }
+
+    match /redeem_codes/{code} {
+      allow get: if isAdmin() || isSignedIn();
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        &amp;&amp; resource.data.used == false
+        &amp;&amp; request.resource.data.used == true
+        &amp;&amp; request.resource.data.usedByUid == request.auth.uid
+        &amp;&amp; request.resource.data.usedByEmail == userEmail()
+        &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedByUid', 'usedByEmail', 'usedAt'])
+        &amp;&amp; getAfter(/databases/$(database)/documents/pro_grants/$(userEmail())).data.active == true
+        &amp;&amp; getAfter(/databases/$(database)/documents/pro_grants/$(userEmail())).data.codeUsed == code
+      );
+    }
+  }
+}</pre>
+    </section>
+
+    <section class="stats-grid" aria-label="Pro statistics">
+      <div class="stat-tile"><div class="stat-label">Active Pro Students</div><div class="stat-val" id="statActiveGrants">0</div></div>
+      <div class="stat-tile"><div class="stat-label">Unused 1-Time Codes</div><div class="stat-val" id="statUnusedCodes">0</div></div>
+      <div class="stat-tile"><div class="stat-label">Redeemed Codes</div><div class="stat-val" id="statUsedCodes">0</div></div>
+      <div class="stat-tile"><div class="stat-label">Vocab Cards</div><div class="stat-val">180</div></div>
+    </section>
+
+    <section class="action-grid">
+      <article class="card">
+        <h2 style="margin:0;font-size:1.15rem;">✅ 1-Click Student Gmail Approve</h2>
+        <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Student UPI/WhatsApp par ₹39 bheje to seedha uska Gmail daal kar activate karein.</p>
+        <form id="grantForm" style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="field">
+            <label for="grantEmail">Student Gmail ID *</label>
+            <input id="grantEmail" name="email" type="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="student@gmail.com">
+            <div class="error-msg">Sahi Gmail address daalein (e.g. name@gmail.com).</div>
+          </div>
+          <div class="field">
+            <label for="grantNote">Payment Ref / Note (Optional)</label>
+            <input id="grantNote" name="note" type="text" placeholder="e.g. UPI ₹39 verified">
+          </div>
+          <button type="submit" id="grantSubmitBtn" class="btn-primary">👑 Activate Pro Forever</button>
+          <p id="grantMsg" role="status" style="margin:0;font-size:0.88rem;font-weight:700;"></p>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2 style="margin:0;font-size:1.15rem;">🎟️ Generate Unique 1-Time Codes</h2>
+        <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Har code sirf 1 student use kar payega aur uske Google Account se permanently jud jayega.</p>
+        <form id="genCodeForm" style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="field">
+            <label for="codeCount">Kitne Codes Banane Hain?</label>
+            <select id="codeCount" name="count">
+              <option value="1">1 Code</option>
+              <option value="5" selected>5 Codes</option>
+              <option value="10">10 Codes</option>
+              <option value="20">20 Codes</option>
+              <option value="50">50 Codes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="codeBatchLabel">Label / Platform (Optional)</label>
+            <input id="codeBatchLabel" name="label" type="text" placeholder="e.g. Topmate Dec Batch">
+          </div>
+          <button type="submit" id="genSubmitBtn" class="btn-pro">⚡ Generate Codes Now</button>
+          <p id="genMsg" role="status" style="margin:0;font-size:0.88rem;font-weight:700;"></p>
+        </form>
+        <div id="generatedOutBox" hidden style="display:flex;flex-direction:column;gap:0.5rem;">
+          <label for="generatedText">Newly Generated Codes:</label>
+          <textarea id="generatedText" rows="4" readonly></textarea>
+          <button type="button" id="copyGenBtn">📋 Copy Generated Codes</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="table-toolbar">
+        <h2 id="grantsCaption" style="margin:0;font-size:1.15rem;">👨‍🎓 Pro Students List</h2>
+        <search><label for="searchGrants" class="sr-only">Filter students</label><input id="searchGrants" type="search" placeholder="Search email or note..."></search>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="grantsCaption" class="table-wrapper">
+        <table>
+          <thead><tr><th>Student Email</th><th>Source</th><th>Code / Note</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="grantsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-toolbar">
+        <h2 id="codesCaption" style="margin:0;font-size:1.15rem;">🔐 One-Time Redeem Codes</h2>
+        <div class="btn-row">
+          <select id="codeFilterSelect" aria-label="Filter codes by status">
+            <option value="unused">Unused Only</option>
+            <option value="used">Used Only</option>
+            <option value="all">All Codes</option>
+          </select>
+          <button type="button" id="copyUnusedBtn">📋 Copy All Unused</button>
+        </div>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="codesCaption" class="table-wrapper">
+        <table>
+          <thead><tr><th>Code</th><th>Label</th><th>Status</th><th>Used By Email</th><th>Action</th></tr></thead>
+          <tbody id="codesTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="card">
+      <summary style="font-weight:800;cursor:pointer;">🔒 View / Copy Firestore Security Rules (sachchidanandupadhyay215@gmail.com)</summary>
+      <div class="btn-row" style="margin-block:0.75rem;">
+        <button type="button" id="copyRulesDetailBtn">📋 Copy Rules</button>
+        <a class="btn-link" target="_blank" rel="noopener noreferrer" href="https://console.firebase.google.com/project/vocabniti/firestore/rules">Open Firebase Rules Console →</a>
+      </div>
+      <pre class="rules-pre">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null &amp;&amp; request.auth.token.email_verified == true;
+    }
+    function userEmail() {
+      return request.auth.token.email.lower();
+    }
+    function isAdmin() {
+      return isSignedIn() &amp;&amp; userEmail() == &quot;sachchidanandupadhyay215@gmail.com&quot;;
+    }
+
+    match /pro_grants/{emailLower} {
+      allow get: if isAdmin() || (isSignedIn() &amp;&amp; userEmail() == emailLower);
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+      allow create, update: if isSignedIn()
+        &amp;&amp; userEmail() == emailLower
+        &amp;&amp; request.resource.data.active == true
+        &amp;&amp; request.resource.data.uid == request.auth.uid
+        &amp;&amp; request.resource.data.email == emailLower
+        &amp;&amp; request.resource.data.source == &quot;code&quot;
+        &amp;&amp; request.resource.data.codeUsed is string
+        &amp;&amp; exists(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed))
+        &amp;&amp; get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.used == false
+        &amp;&amp; getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.used == true
+        &amp;&amp; getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.usedByUid == request.auth.uid
+        &amp;&amp; getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.usedByEmail == emailLower;
+    }
+
+    match /redeem_codes/{code} {
+      allow get: if isAdmin() || isSignedIn();
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        &amp;&amp; resource.data.used == false
+        &amp;&amp; request.resource.data.used == true
+        &amp;&amp; request.resource.data.usedByUid == request.auth.uid
+        &amp;&amp; request.resource.data.usedByEmail == userEmail()
+        &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedByUid', 'usedByEmail', 'usedAt'])
+        &amp;&amp; getAfter(/databases/$(database)/documents/pro_grants/$(userEmail())).data.active == true
+        &amp;&amp; getAfter(/databases/$(database)/documents/pro_grants/$(userEmail())).data.codeUsed == code
+      );
+    }
+  }
+}</pre>
+    </details>
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const ADMIN_EMAIL = "sachchidanandupadhyay215@gmail.com";
+const RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isSignedIn() {\n      return request.auth != null && request.auth.token.email_verified == true;\n    }\n    function userEmail() {\n      return request.auth.token.email.lower();\n    }\n    function isAdmin() {\n      return isSignedIn() && userEmail() == \"sachchidanandupadhyay215@gmail.com\";\n    }\n\n    match /pro_grants/{emailLower} {\n      allow get: if isAdmin() || (isSignedIn() && userEmail() == emailLower);\n      allow list: if isAdmin();\n      allow write: if isAdmin();\n      allow create, update: if isSignedIn()\n        && userEmail() == emailLower\n        && request.resource.data.active == true\n        && request.resource.data.uid == request.auth.uid\n        && request.resource.data.email == emailLower\n        && request.resource.data.source == \"code\"\n        && request.resource.data.codeUsed is string\n        && exists(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed))\n        && get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.used == false\n        && getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.used == true\n        && getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.usedByUid == request.auth.uid\n        && getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.usedByEmail == emailLower;\n    }\n\n    match /redeem_codes/{code} {\n      allow get: if isAdmin() || isSignedIn();\n      allow list: if isAdmin();\n      allow create, delete: if isAdmin();\n      allow update: if isAdmin() || (\n        isSignedIn()\n        && resource.data.used == false\n        && request.resource.data.used == true\n        && request.resource.data.usedByUid == request.auth.uid\n        && request.resource.data.usedByEmail == userEmail()\n        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedByUid', 'usedByEmail', 'usedAt'])\n        && getAfter(/databases/$(database)/documents/pro_grants/$(userEmail())).data.active == true\n        && getAfter(/databases/$(database)/documents/pro_grants/$(userEmail())).data.codeUsed == code\n      );\n    }\n  }\n}";
+const app = initializeApp({"apiKey":"AIzaSyC72PkI-OTJZUBRBOy55a_6DBPCItSVj_0","authDomain":"vocabniti.firebaseapp.com","projectId":"vocabniti","storageBucket":"vocabniti.firebasestorage.app","messagingSenderId":"60846312309","appId":"1:60846312309:web:575e50f64177f1752ce13c","measurementId":"G-0L96VKTH4J"});
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+
+let allGrants = [];
+let allCodes = [];
+
+const $ = id => document.getElementById(id);
+
+function generateUniqueCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let out = "VN-";
+  for (let i = 0; i < 8; i++) {
+    if (i === 4) out += "-";
+    out += chars[bytes[i] % chars.length];
+  }
+  return out;
+}
+
+function renderGrantsTable() {
+  const q = $("searchGrants").value.trim().toLowerCase();
+  const tbody = $("grantsTbody");
+  tbody.textContent = "";
+  const list = allGrants.filter(g => !q || g.id.includes(q) || (g.note || "").toLowerCase().includes(q) || (g.codeUsed || "").toLowerCase().includes(q));
+  if (!list.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 5;
+    td.textContent = "Koi matching Pro user nahi mila.";
+    tr.append(td);
+    tbody.append(tr);
+    return;
+  }
+  for (const g of list) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.textContent = g.email || g.id;
+    const tdSrc = document.createElement("td");
+    tdSrc.dataset.colLabel = "Source";
+    tdSrc.textContent = g.source || "admin";
+    const tdNote = document.createElement("td");
+    tdNote.dataset.colLabel = "Code / Note";
+    tdNote.textContent = g.codeUsed || g.note || "—";
+    const tdStat = document.createElement("td");
+    tdStat.dataset.colLabel = "Status";
+    const pill = document.createElement("span");
+    pill.className = g.active ? "pill pill-ok" : "pill pill-bad";
+    pill.textContent = g.active ? "Active" : "Revoked";
+    tdStat.append(pill);
+    const tdAct = document.createElement("td");
+    tdAct.dataset.colLabel = "Action";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = g.active ? "btn-danger" : "btn-ok";
+    btn.textContent = g.active ? "Revoke" : "Activate";
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      await updateDoc(doc(db, "pro_grants", g.id), { active: !g.active, updatedAt: serverTimestamp() });
+      await loadAllData();
+    });
+    tdAct.append(btn);
+    tr.append(th, tdSrc, tdNote, tdStat, tdAct);
+    tbody.append(tr);
+  }
+}
+
+function renderCodesTable() {
+  const mode = $("codeFilterSelect").value;
+  const tbody = $("codesTbody");
+  tbody.textContent = "";
+  const list = allCodes.filter(c => mode === "all" || (mode === "unused" ? !c.used : Boolean(c.used)));
+  if (!list.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 5;
+    td.textContent = "Is filter me koi code nahi hai.";
+    tr.append(td);
+    tbody.append(tr);
+    return;
+  }
+  for (const c of list) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.textContent = c.code || c.id;
+    const tdLbl = document.createElement("td");
+    tdLbl.dataset.colLabel = "Label";
+    tdLbl.textContent = c.label || "—";
+    const tdStat = document.createElement("td");
+    tdStat.dataset.colLabel = "Status";
+    const pill = document.createElement("span");
+    pill.className = c.used ? "pill pill-bad" : "pill pill-ok";
+    pill.textContent = c.used ? "Used" : "Unused";
+    tdStat.append(pill);
+    const tdBy = document.createElement("td");
+    tdBy.dataset.colLabel = "Used By";
+    tdBy.textContent = c.usedByEmail || "—";
+    const tdAct = document.createElement("td");
+    tdAct.dataset.colLabel = "Action";
+    const row = document.createElement("div");
+    row.className = "btn-row";
+    if (!c.used) {
+      const cp = document.createElement("button");
+      cp.type = "button"; cp.className = "btn-sm"; cp.textContent = "📋 Copy";
+      cp.addEventListener("click", () => navigator.clipboard.writeText(c.code || c.id).then(() => { cp.textContent = "✅ Copied"; setTimeout(() => { cp.textContent = "📋 Copy"; }, 1000); }));
+      const del = document.createElement("button");
+      del.type = "button"; del.className = "btn-danger"; del.textContent = "Delete";
+      del.addEventListener("click", async () => {
+        del.disabled = true;
+        await deleteDoc(doc(db, "redeem_codes", c.id));
+        await loadAllData();
+      });
+      row.append(cp, del);
+    } else {
+      const lockTxt = document.createElement("span");
+      lockTxt.textContent = "🔒 Bound";
+      lockTxt.style.fontSize = "0.84rem";
+      row.append(lockTxt);
+    }
+    tdAct.append(row);
+    tr.append(th, tdLbl, tdStat, tdBy, tdAct);
+    tbody.append(tr);
+  }
+}
+
+async function loadAllData() {
+  try {
+    const [gSnap, cSnap] = await Promise.all([
+      getDocs(collection(db, "pro_grants")),
+      getDocs(collection(db, "redeem_codes"))
+    ]);
+    $("rulesAlertCard").hidden = true;
+    allGrants = gSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.id.localeCompare(b.id));
+    allCodes = cSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => Number(Boolean(a.used)) - Number(Boolean(b.used)) || a.id.localeCompare(b.id));
+    $("statActiveGrants").textContent = String(allGrants.filter(g => g.active).length);
+    $("statUnusedCodes").textContent = String(allCodes.filter(c => !c.used).length);
+    $("statUsedCodes").textContent = String(allCodes.filter(c => c.used).length);
+    renderGrantsTable();
+    renderCodesTable();
+  } catch (err) {
+    if (err && err.code === "permission-denied") {
+      $("rulesAlertCard").hidden = false;
+    } else {
+      console.error(err);
+    }
+  }
+}
+
+onAuthStateChanged(auth, async (user) => {
+  const email = (user && user.email ? user.email.trim().toLowerCase() : "");
+  const verifiedAdmin = Boolean(user && user.emailVerified && email === ADMIN_EMAIL);
+  $("adminSignOutBtn").hidden = !user;
+  $("adminWhoPill").textContent = user ? email : "";
+  if (verifiedAdmin) {
+    $("adminAuthGate").hidden = true;
+    $("adminDashboard").hidden = false;
+    await loadAllData();
+  } else {
+    $("adminAuthGate").hidden = false;
+    $("adminDashboard").hidden = true;
+    $("gateSignOutBtn").hidden = !user;
+    $("adminGateMsg").textContent = user
+      ? `🚫 Access Denied: Aap '${email}' se logged in hain. Ye dashboard sirf Admin (${ADMIN_EMAIL}) ke liye hai.`
+      : `Sirf Admin Gmail (${ADMIN_EMAIL}) se Google Sign-In karke students ko Pro approve karein ya 1-Time Codes generate karein.`;
+  }
+});
+
+$("adminLoginBtn").addEventListener("click", () => signInWithPopup(auth, provider));
+$("adminSignOutBtn").addEventListener("click", () => signOut(auth));
+$("gateSignOutBtn").addEventListener("click", () => signOut(auth));
+$("recheckConnBtn").addEventListener("click", loadAllData);
+$("searchGrants").addEventListener("input", renderGrantsTable);
+$("codeFilterSelect").addEventListener("change", renderCodesTable);
+
+for (const btnId of ["copyRulesAlertBtn", "copyRulesDetailBtn"]) {
+  $(btnId).addEventListener("click", async () => {
+    await navigator.clipboard.writeText(RULES_TEXT);
+    $(btnId).textContent = "✅ Rules Copied!";
+    setTimeout(() => { $(btnId).textContent = "📋 Copy Security Rules"; }, 1400);
+  });
+}
+
+$("grantForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const emailInput = $("grantEmail");
+  if (!emailInput.checkValidity()) { emailInput.focus(); return; }
+  const emailLower = emailInput.value.trim().toLowerCase();
+  const note = $("grantNote").value.trim();
+  const btn = $("grantSubmitBtn");
+  btn.disabled = true;
+  $("grantMsg").textContent = "⏳ Activate ho raha hai...";
+  try {
+    await setDoc(doc(db, "pro_grants", emailLower), {
+      email: emailLower,
+      active: true,
+      plan: "lifetime39",
+      source: "admin",
+      note,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    $("grantMsg").textContent = `✅ ${emailLower} ke liye Pro Pass Activate ho gaya!`;
+    e.target.reset();
+    await loadAllData();
+  } catch (err) {
+    $("grantMsg").textContent = "❌ Error: " + (err.message || "Failed");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("genCodeForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const count = Math.min(50, Math.max(1, Number($("codeCount").value) || 5));
+  const label = $("codeBatchLabel").value.trim();
+  const btn = $("genSubmitBtn");
+  btn.disabled = true;
+  $("genMsg").textContent = "⏳ Unique codes generate ho rahe hain...";
+  try {
+    const batch = writeBatch(db);
+    const created = [];
+    for (let i = 0; i < count; i++) {
+      const code = generateUniqueCode();
+      created.push(code);
+      batch.set(doc(db, "redeem_codes", code), {
+        code,
+        label,
+        used: false,
+        usedByUid: "",
+        usedByEmail: "",
+        createdAt: serverTimestamp()
+      });
+    }
+    await batch.commit();
+    $("generatedOutBox").hidden = false;
+    $("generatedText").value = created.join("\n");
+    $("genMsg").textContent = `🎉 ${created.length} Unique 1-Time Codes taiyaar hain!`;
+    await loadAllData();
+  } catch (err) {
+    $("genMsg").textContent = "❌ Error: " + (err.message || "Failed");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("copyGenBtn").addEventListener("click", async () => {
+  await navigator.clipboard.writeText($("generatedText").value);
+  $("copyGenBtn").textContent = "✅ Copied!";
+  setTimeout(() => { $("copyGenBtn").textContent = "📋 Copy Generated Codes"; }, 1200);
+});
+
+$("copyUnusedBtn").addEventListener("click", async () => {
+  const unused = allCodes.filter(c => !c.used).map(c => c.code || c.id);
+  if (!unused.length) return;
+  await navigator.clipboard.writeText(unused.join("\n"));
+  $("copyUnusedBtn").textContent = `✅ Copied ${unused.length} Codes!`;
+  setTimeout(() => { $("copyUnusedBtn").textContent = "📋 Copy All Unused"; }, 1400);
+});
+</script>
+</body>
+</html>

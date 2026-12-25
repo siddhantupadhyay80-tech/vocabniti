@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function userEmail() {
+      return request.auth.token.email.lower();
+    }
+    function isAdmin() {
+      return isSignedIn() && userEmail() == "sachchidanandupadhyay215@gmail.com";
+    }
+
+    match /pro_grants/{emailLower} {
+      allow get: if isAdmin() || (isSignedIn() && userEmail() == emailLower);
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+      allow create, update: if isSignedIn()
+        && userEmail() == emailLower
+        && request.resource.data.active == true
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == emailLower
+        && request.resource.data.source == "code"
+        && request.resource.data.codeUsed is string
+        && exists(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed))
+        && get(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.used == false
+        && getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.used == true
+        && getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.usedByUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/redeem_codes/$(request.resource.data.codeUsed)).data.usedByEmail == emailLower;
+    }
+
+    match /redeem_codes/{code} {
+      allow get: if isAdmin() || isSignedIn();
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.used == false
+        && request.resource.data.used == true
+        && request.resource.data.usedByUid == request.auth.uid
+        && request.resource.data.usedByEmail == userEmail()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedByUid', 'usedByEmail', 'usedAt'])
+        && getAfter(/databases/$(database)/documents/pro_grants/$(userEmail())).data.active == true
+        && getAfter(/databases/$(database)/documents/pro_grants/$(userEmail())).data.codeUsed == code
+      );
+    }
+  }
+}
