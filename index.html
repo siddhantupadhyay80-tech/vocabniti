@@ -1066,7 +1066,7 @@ try {
           <input id="proKeyInput" name="redeemCode" type="text" required autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. VN-XXXX-XXXX" style="flex:1;min-width:190px;padding:0.55rem 0.8rem;border-radius:10px;border:1.5px solid var(--border-strong);background:var(--bg-elev);font-weight:700;text-transform:uppercase;">
           <button type="submit" id="redeemSubmitBtn" class="btn-primary">✅ Activate Pro</button>
         </form>
-        <p class="field-hint">Agar Admin ne aapka Gmail direct approve kiya hai to upar <strong>🔄 Sync Pro</strong> dabayein.</p>
+        <p class="field-hint">⚡ <strong>Auto-Unlock:</strong> Topmate par ₹39 pay karne ke <strong>5 minute ke andar</strong> aapki isi Gmail par Pro APNE AAP khul jayega — bas upar <strong>🔄 Sync Pro</strong> dabayein! (Unique Code mila ho to upar daalein.)</p>
         <p id="proKeyMsg" role="status" style="font-size:0.9rem;font-weight:700;margin:0;"></p>
       </section>
     </div>
@@ -7490,7 +7490,7 @@ function syncProUI() {
   if (buyBox) buyBox.hidden = isProUnlocked;
   if (activeBox) activeBox.hidden = !isProUnlocked;
   if (activeEmailLabel && currentAuthUser) activeEmailLabel.textContent = currentAuthUser.email || "";
-  if (activeSourceLabel) activeSourceLabel.textContent = isAdminUser ? "Creator Admin Access" : (proSourceLabel === "code" ? "Unique Pro Code Redeemed" : "Admin Verified Lifetime Pro (₹39)");
+  if (activeSourceLabel) activeSourceLabel.textContent = isAdminUser ? "Creator Admin Access" : (proSourceLabel === "code" ? "Unique Pro Code Redeemed" : (proSourceLabel === "topmate-auto" ? "Topmate Auto-Verified Pro (₹39)" : "Verified Lifetime Pro (₹39)"));
 }
 
 window.__vnOnAuthProUpdate = function(payload) {
