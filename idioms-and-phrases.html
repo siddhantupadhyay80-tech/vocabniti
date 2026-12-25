@@ -33,10 +33,6 @@ try {
     --text-muted: light-dark(#3b4a62, #cbd5e1);
     --brand: light-dark(#4338ca, #a5b4fc);
     --brand-solid: #4f46e5;
-    --ok-bg: light-dark(#dcfce7, #064e3b);
-    --ok: light-dark(#15803d, #6ee7b7);
-    --bad-bg: light-dark(#fee2e2, #450a0a);
-    --bad: light-dark(#b91c1c, #fca5a5);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.62; }
@@ -52,13 +48,17 @@ try {
   .hero { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 20px; padding: 1.5rem; margin-block-end: 1.5rem; }
   .hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 1.25rem + 1vw, 2.05rem); line-height: 1.2; text-wrap: balance; }
   .hero p { margin: 0 0 1rem; color: var(--text-muted); font-size: 1rem; max-width: 72ch; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
   .cta-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--brand-solid); color: #fff; text-decoration: none; font-weight: 800; padding: 0.62rem 1.2rem; border-radius: 999px; }
+  .pro-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; text-decoration: none; font-weight: 800; padding: 0.62rem 1.2rem; border-radius: 999px; }
   .entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
   .entry-card { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .entry-card.is-locked { border-color: light-dark(#f59e0b, #b45309); }
   .entry-card h2 { margin: 0; font-size: 1.18rem; font-weight: 800; color: var(--text); }
   .entry-hi { font-weight: 700; color: var(--brand); margin: 0; }
   .entry-meta { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
   .entry-box { background: var(--bg-soft); border-radius: 10px; padding: 0.55rem 0.75rem; font-size: 0.88rem; }
+  .lock-cta-box { background: linear-gradient(135deg, light-dark(#fef3c7, #3b2307), var(--bg-soft)); border: 1.5px dashed light-dark(#f59e0b, #b45309); border-radius: 12px; padding: 0.85rem; text-align: center; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin-block-start: auto; }
   .prose-card { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 18px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
   .prose-card h2 { margin: 0.6rem 0 0.2rem; font-size: 1.22rem; }
   .prose-card p, .prose-card li { color: var(--text-muted); margin: 0; }
@@ -84,8 +84,11 @@ try {
 <main class="page-wrap">
   <section class="hero">
     <h1>Idioms &amp; Phrases — Visual Story Notes for SSC (45 Entries)</h1>
-    <p>Never memorize idioms by rote again. Master high-yield SSC idioms with instant Hinglish stories, exam examples, and literal-meaning traps.</p>
-    <a class="cta-btn" href="./?tab=idioms">⚡ Practice in Interactive Visual Lab →</a>
+    <p>Day 1 (all 15) + first 5 cards per new day FREE! Unlock all 45 idioms with VocabNiti Pro (₹39).</p>
+    <div class="btn-row">
+      <a class="cta-btn" href="./?tab=idioms">⚡ Practice Free Cards in Visual Lab →</a>
+      <a class="pro-btn" href="./?unlock=1">👑 Unlock All Pro Cards — ₹39</a>
+    </div>
   </section>
   <section class="entries-grid" aria-label="Idioms &amp; Phrases — Visual Story Notes for SSC"><article class="entry-card">
       <h2>1. A wild goose chase</h2>
@@ -267,95 +270,85 @@ try {
       <div class="entry-box"><strong>Example:</strong> Missing last year's cutoff hurts, but don't cry over spilt milk — prep harder!</div>
       <div class="entry-box"><strong>SSC Trap:</strong> Option me hamesha negative/useless regret wali line choose karna ('worry about unchangeable past').</div>
     </article>
-<article class="entry-card">
-      <h2>21. Read between the lines</h2>
-      <p class="entry-hi">छिपे हुए असली मतलब को समझना</p>
-      <p class="entry-meta">Jo seedha likha/bola nahi gaya — par tone ya hint se andar ka real meaning pakad lena!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Story: Secret letters me do lines ke beech invisible ink me asli sandesh likhte the!</div>
-      <div class="entry-box"><strong>Trick:</strong> Jab crush message me likhe 'I'm fine. Good night.' — normal banda soche so gayi, par smart banda samjhe mood 100% kharab hai = Read between the lines! 📖🔍</div>
-      <div class="entry-box"><strong>Example:</strong> Her email sounded polite, but reading between the lines showed she was upset.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Option 'read carefully twice' ya 'read fast' mat lagana — key word is HIDDEN / IMPLIED meaning!</div>
+<article class="entry-card is-locked">
+      <h2>21. Read between the lines <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>22. Through thick and thin</h2>
-      <p class="entry-hi">सुख-दुख / हर परिस्थिति में</p>
-      <p class="entry-meta">Chahe achhe din hon ya sabse bure haalat — hamesha pakka saath nibhaana!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Story: Jungles ke ghane (thick) aur patle (thin) har raste me saath chalna!</div>
-      <div class="entry-box"><strong>Trick:</strong> Chahe jeb me ₹10,000 hon (THICK) ya sirf ₹10 ki maggi (THIN) — har haal me jo dost saath khada rahe = Through thick and thin! 🤝</div>
-      <div class="entry-box"><strong>Example:</strong> True friends stand by you through thick and thin.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Iska relation body weight se bilkul nahi hai — always means 'in all situations / good &amp; bad times'!</div>
+<article class="entry-card is-locked">
+      <h2>22. Through thick and thin <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>23. A hard nut to crack</h2>
-      <p class="entry-hi">कठिन समस्या / ज़िद्दी व्यक्ति</p>
-      <p class="entry-meta">Aisa mushkil sawal, exam ya ziddi insaan jise solve/convince karna lohe ke chane chabana ho!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Image: Akhrot (walnut) bahut sakht hota hai — haath se nahi tootta!</div>
-      <div class="entry-box"><strong>Trick:</strong> Jaise bina daant ke akhrot todna ya bina tricks ke G.S. ratna — itna ziddi/mushkil kaam ki paseena chhoot jaye = A hard nut to crack! 🥜🔨</div>
-      <div class="entry-box"><strong>Example:</strong> That tricky geometry question proved to be a hard nut to crack.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Option 'a crazy person' (nutty) deta hai — bilkul galat! Ye 'difficult problem/person' hai.</div>
+<article class="entry-card is-locked">
+      <h2>23. A hard nut to crack <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>24. A damp squib</h2>
-      <p class="entry-hi">फुस्स पटाखा / निराशाजनक परिणाम</p>
-      <p class="entry-meta">Jitni badi hype aur umeed thi — asli result bilkul thanda, boring aur fail nikla!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> DAMP (geela) + SQUIB (chhota patakha) = geela sutli bomb, jo fatega hi nahi!</div>
-      <div class="entry-box"><strong>Trick:</strong> Trailer dekh ke laga ₹500 crore ki blockbuster hogi, aur theatre me jaake nikli bilkul phuss patakha = A damp squib! 🧨💦</div>
-      <div class="entry-box"><strong>Example:</strong> The much-hyped movie turned out to be a complete damp squib at the box office.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Spelling dekho: 'S-Q-U-I-B' (SQUID = samudri jaanwar nahi!).</div>
+<article class="entry-card is-locked">
+      <h2>24. A damp squib <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>25. Have the gift of the gab</h2>
-      <p class="entry-hi">बोलने की ज़बरदस्त कला</p>
-      <p class="entry-meta">Kisi me itna badiya aur smooth bolne ka talent ki sunne wale turant impress/convince ho jayein!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> GAB (bolne ki aadat / chattering) + GIFT (god-gifted talent!)</div>
-      <div class="entry-box"><strong>Trick:</strong> Jiske paas bolne ka itna tagda jaadu ho ki ganje ko bhi kanghi bech de aur ladki ke papa ko shaadi ke liye mana le = Gift of the gab! 🎤✨</div>
-      <div class="entry-box"><strong>Example:</strong> With his gift of the gab, Rahul easily convinced the panel during the interview.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Ye 'chuglikhor / bakwaasi' nahi — ye POSITIVE fluency aur persuasion talent hai!</div>
+<article class="entry-card is-locked">
+      <h2>25. Have the gift of the gab <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>26. At arm's length</h2>
-      <p class="entry-hi">दूरी बनाए रखना</p>
-      <p class="entry-meta">Kisi toxic/ajeeb insaan ya problem se ek haath jitni doori rakhna — zyada close na jana!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Image: Haath seedha karke kisi ko roke rakhna = boundary!</div>
-      <div class="entry-box"><strong>Trick:</strong> Jis toxic dost ya mehenge shauk se haath jod ke ek haath (arm) ki doori bana ke rakhna zaroori ho = Keep at arm's length! 📏🚫</div>
-      <div class="entry-box"><strong>Example:</strong> Wise people keep gossipy colleagues at arm's length.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Confusion Alert: 'A stone's throw' = bahut PAAS (near!) ≠ 'At arm's length' = DOORI rakhna (avoid closeness)!</div>
+<article class="entry-card is-locked">
+      <h2>26. At arm's length <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>27. Hand in glove</h2>
-      <p class="entry-hi">मिलीभगत होना / गहरी सांठ-गांठ</p>
-      <p class="entry-meta">Do logon ka bilkul chipak kar (dastane me haath jaisa) ek saath kaam karna — aksar galat/secret plan me!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Image: Haath aur dastaana (glove) bilkul ek-doosre me fit ho jate hain!</div>
-      <div class="entry-box"><strong>Trick:</strong> Jaise haath aur dastaana (glove) ekdum chipak ke saath rehte hain — jab chor aur guard andar se mile hue hon = Hand in glove! 🧤🤝</div>
-      <div class="entry-box"><strong>Example:</strong> The corrupt clerk was working hand in glove with the illegal contractor.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC me aksar 'close/secret association, especially in wrongdoing' ke sense me puchte hain!</div>
+<article class="entry-card is-locked">
+      <h2>27. Hand in glove <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>28. Born with a silver spoon</h2>
-      <p class="entry-hi">अमीर घर में जन्म लेना</p>
-      <p class="entry-meta">Jiska janm hi itne ameer ghar me ho ki bachpan se hi bina struggle ke sab luxury mil jaye!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Image: Ameer gharon me bachhe ko chandi ke chammach (silver spoon) se khilate the!</div>
-      <div class="entry-box"><strong>Trick:</strong> Paida hote hi muh me chandi ka chammach (silver spoon), ghar ke bahar Audi aur zero tension — ameer ghar ki aulad = Born with a silver spoon! 🥄💰</div>
-      <div class="entry-box"><strong>Example:</strong> He wasn't born with a silver spoon; he earned every rupee through hard work.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Opposite idiom: 'From rags to riches' (gareebi se ameeri tak ka safar!).</div>
+<article class="entry-card is-locked">
+      <h2>28. Born with a silver spoon <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>29. Apple of one's eye</h2>
-      <p class="entry-hi">आँखों का तारा / बहुत प्यारा</p>
-      <p class="entry-meta">Koi aisa insaan jo kisi ko apni jaan aur aankhon se bhi zyada pyaara ho!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Old English: Aankh ki putli (pupil) ko gol hone se 'apple' kehte the — sabse keemti cheez!</div>
-      <div class="entry-box"><strong>Trick:</strong> Mummy ke liye unka beta/beti ya phone lover ke liye uska phone — aankhon ka sabse pyaara taara = Apple of one's eye! 🍎👁️</div>
-      <div class="entry-box"><strong>Example:</strong> The newborn daughter quickly became the apple of her grandfather's eye.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Literal 'tasty fruit' ya 'healthy habit' bilkul galat hai — always means 'most loved person'!</div>
+<article class="entry-card is-locked">
+      <h2>29. Apple of one's eye <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>30. To flog a dead horse</h2>
-      <p class="entry-hi">व्यर्थ प्रयास करना (बेकार मेहनत)</p>
-      <p class="entry-meta">Mare huye ghode ko chaabuk maarke bhagaane ki koshish! Matlab aise topic pe mehnat jo khatam ho chuka ho!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> FLOG (chaabuk maarna) + DEAD HORSE (mara hua ghoda — ab kabhi nahi uthega!)</div>
-      <div class="entry-box"><strong>Trick:</strong> Mari hui ghodi ko chabuk maar ke daudane ki koshish — jaise ex ko 20 baar sorry bol ke wapas bulana = Flog a dead horse! 🐎💀</div>
-      <div class="entry-box"><strong>Example:</strong> Arguing over that canceled event now is just flogging a dead horse.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC Twin Idiom: 'Beat a dead horse' = same exact meaning! (Similar waste: 'Wild goose chase'.)</div>
+<article class="entry-card is-locked">
+      <h2>30. To flog a dead horse <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
 <article class="entry-card">
       <h2>31. Add fuel to the fire</h2>
@@ -402,95 +395,85 @@ try {
       <div class="entry-box"><strong>Example:</strong> When she said the team lacked discipline, she hit the nail on the head.</div>
       <div class="entry-box"><strong>SSC Trap:</strong> Literal 'killing someone' ya 'carpenter work' mat tick karna — asli matlab = 100% sahi point bolna!</div>
     </article>
-<article class="entry-card">
-      <h2>36. Cost an arm and a leg</h2>
-      <p class="entry-hi">बहुत ज़्यादा महँगा होना (कमर तोड़ कीमत)</p>
-      <p class="entry-meta">Itni zyada mehengi cheez ki kharidte hi jeb aur bank balance dono ki hawa nikal jaye!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Purane zamane me full-body painting (arm + leg dikhe) sir ki painting se 10x mehengi banti thi!</div>
-      <div class="entry-box"><strong>Trick:</strong> Itna mehenga bill aaye ki pay karne ke liye ek haath (arm) aur ek taang (leg) girvi rakhni pade — jeb khali karne wala price = Cost an arm and a leg! 💸🦵</div>
-      <div class="entry-box"><strong>Example:</strong> Good coaching and hostel rent in Delhi can cost an arm and a leg.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Literal medical surgery ya injury wala option ❌ — sidha 'Extremely expensive' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>36. Cost an arm and a leg <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>37. Under the weather</h2>
-      <p class="entry-hi">तबीयत थोड़ी नासाज़ / बीमार लगना</p>
-      <p class="entry-meta">Bahut serious hospital wali bimari nahi, par halka bukhar, sardi ya thakan ki wajah se bimar/sust mehsoos karna.</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Purane sailors samudri toofan (bad weather) me chakkar aane par niche deck (under the weather) aaram karte the!</div>
-      <div class="entry-box"><strong>Trick:</strong> Mausam badalte hi halka bukhar, naak band aur lazy mood aa jaye — jaise exam se pehle halka bimar feel karna = Under the weather! 🤒🌦️</div>
-      <div class="entry-box"><strong>Example:</strong> I am feeling a bit under the weather today, so I will study from home.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> TRAP: 'Mausam kharab hona' ya 'Barish me bheegna' ❌! Asli matlab = Tabiyat thodi kharab / unwell!</div>
+<article class="entry-card is-locked">
+      <h2>37. Under the weather <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>38. Kick the bucket</h2>
-      <p class="entry-hi">चल बसना / मृत्यु हो जाना (मर जाना)</p>
-      <p class="entry-meta">Kisi ki maut ho jaana / upar chale jaana (informal humorous English muhawra for 'to die').</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Purane waqt me latke insaan ke niche se balti (bucket) hata/kick ki jaati thi!</div>
-      <div class="entry-box"><strong>Trick:</strong> Balti ko laat maar ke upar ki ticket katwa lena — matlab chal basna / mar jana = Kick the bucket! 🪣🪦 (Silent serious option me To die tick karna).</div>
-      <div class="entry-box"><strong>Example:</strong> My old fridge finally kicked the bucket after serving us for twenty years.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Gusse me balti laath se todna ❌! SSC me seedha 1-word meaning aata hai: 'To die' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>38. Kick the bucket <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>39. Let the cat out of the bag</h2>
-      <p class="entry-hi">गलती से गुप्त राज़ खोल देना</p>
-      <p class="entry-meta">Bina chahe ya zubaan phisalne ki wajah se chhupaya hua secret / surprise sabke saamne bol dena!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Purane bazaar me chhote suar (piglet) ki jagah thaili me billi (cat) rakh kar thagi karte the — bag khulte hi billi bhaag nikalti thi!</div>
-      <div class="entry-box"><strong>Trick:</strong> Thaili me raaz ki billi chhupa ke rakhi thi, par zubaan phisalte hi billi uchhal ke bahar aa gayi — galti se secret out = Let the cat out of the bag! 🐱👜</div>
-      <div class="entry-box"><strong>Example:</strong> We planned a surprise party, but her little sister let the cat out of the bag.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Twin Idioms: 'Let the cat out of the bag' (galti se raaz kholna) ≈ 'Spill the beans' (raaz bata dena) — dono exam me friend options hain!</div>
+<article class="entry-card is-locked">
+      <h2>39. Let the cat out of the bag <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>40. Sit on the fence</h2>
-      <p class="entry-hi">किसी पक्ष में फैसला न लेना (बीच में रहना)</p>
-      <p class="entry-meta">Jab do doston ya parties me ladaai ho aur aap kisi ek ka saath dene ke bajaye neutral/chup baithe raho!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Khet ke beech ki baad (fence) par baithna — na is taraf koodna, na us taraf!</div>
-      <div class="entry-box"><strong>Trick:</strong> Jab 2 doston ki ladaai me na is side koodo na us side — beech ki deewar (fence) pe baith ke popcorn khao = Sit on the fence (neutral rehna)! 🍿🤷</div>
-      <div class="entry-box"><strong>Example:</strong> You cannot sit on the fence forever; choose either banking or SSC preparation.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Literal 'guarding a field' ❌! Sahi matlab: 'Neutral / Unable to decide between two sides' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>40. Sit on the fence <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>41. Leave no stone unturned</h2>
-      <p class="entry-hi">कोई कसर न छोड़ना (पूरी जान लगा देना)</p>
-      <p class="entry-meta">Safalta paane ya kisi khoyi cheez ko dhoondhne ke liye duniya ka har mumkin upaay aur poori mehnat kar daalna!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Khazane ke liye maidan ka har ek patthar (stone) palat kar check karna!</div>
-      <div class="entry-box"><strong>Trick:</strong> Khoyi hui earphone dhoondhne ya SSC crack karne ke liye ghar/kitab ka har ek patthar palat daalna — koi kasar na chhodna = Leave no stone unturned! 🔥🏆</div>
-      <div class="entry-box"><strong>Example:</strong> He left no stone unturned to clear SSC CGL in his very first attempt.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Literal 'mining / throwing stones' ❌! Hamesha 'Make all possible efforts' tick karo ✅!</div>
+<article class="entry-card is-locked">
+      <h2>41. Leave no stone unturned <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>42. Pay through the nose</h2>
-      <p class="entry-hi">बहुत ज़्यादा / मुँहमाँगी कीमत चुकाना</p>
-      <p class="entry-meta">Majboori ya galti ke karan kisi sasti cheez ke liye bhi had se zyada paise (double-triple bill) bharna!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Purane Vikings tax na dene par naak (nose) kaat dete the — isliye log darr ke muh-maangi keemat dete the!</div>
-      <div class="entry-box"><strong>Trick:</strong> Majboori me itna zyada bill bharna pade ki lagta hai naak se paisa nikal raha hai (jaise exam centre ke bahar bag rakhne ke ₹100) = Pay through the nose! 👃💸</div>
-      <div class="entry-box"><strong>Example:</strong> Tourists often pay through the nose for water bottles at hill stations.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Twin Idiom: 'Pay through the nose' ≈ 'Cost an arm and a leg' (dono extreme mehengai ke liye hain!).</div>
+<article class="entry-card is-locked">
+      <h2>42. Pay through the nose <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>43. Turn a deaf ear</h2>
-      <p class="entry-hi">अनसुना कर देना (ध्यान न देना)</p>
-      <p class="entry-meta">Kisi ki salaah, request ya chetavani ko poori tarah jaan-boojh kar ignore kar dena jaise suna hi na ho!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Apna behra (deaf) kaan aage kar dena taaki saamne wale ki baat na sunni pade!</div>
-      <div class="entry-box"><strong>Trick:</strong> Jab dost udhaar ke paise wapas maange ya Mummy subah jaldi uthne bolein — chupchaap behra kaan ghuma lena = Turn a deaf ear! 🙉</div>
-      <div class="entry-box"><strong>Example:</strong> The authorities turned a deaf ear to the students' repeated complaints.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Preposition bhi aata hai: Hamesha 'Turn a deaf ear TO someone/complaints' (TO lagta hai, ON ❌)!</div>
+<article class="entry-card is-locked">
+      <h2>43. Turn a deaf ear <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>44. Put a spoke in one's wheel</h2>
-      <p class="entry-hi">बने-बनाए काम में टाँग अड़ाना / रोड़ा डालना</p>
-      <p class="entry-meta">Chalti hui gaadi ke pahiye me danda/tili daal kar rukawat paida karna — matlab kisi ke plan ya kaam ko rokna!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Purani gaadi ke chalti chakka (wheel) me lakdi ka spoke (danda) fasa dene se pahiya ruk jaata tha!</div>
-      <div class="entry-box"><strong>Trick:</strong> Kisi ki chalti hui gaadi (ya bante hue trip/rishte) ke pahiye me lakdi ghusa kar rok dena — kaam me tang adana = Put a spoke in one's wheel! 🚲🛑</div>
-      <div class="entry-box"><strong>Example:</strong> His jealous colleague tried to put a spoke in his wheel before the promotion.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Galat matlab mat samajhna: 'Pahiya repair karna/madad karna' ❌! Danda daalne se pahiya RUKTA hai ✅!</div>
+<article class="entry-card is-locked">
+      <h2>44. Put a spoke in one's wheel <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>45. Between the devil and the deep sea</h2>
-      <p class="entry-hi">आगे कुआँ पीछे खाई (दोनों तरफ मुसीबत)</p>
-      <p class="entry-meta">Aisi fassi hui halat jahan dono option hi dangerous/kharab hon — chahe idhar jao ya udhar, musibat pakki!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Jahaz ke side ke khatarnak hisse ('devil') aur neeche gehre samudra ('deep sea') ke beech fasna!</div>
-      <div class="entry-box"><strong>Trick:</strong> Ek taraf Shaitan (Devil) aur doosri taraf Gehra Samudra (Deep sea) — jaise left me Mummy ki daant, right me Girlfriend ka gussa = Aage kuan peeche khaai! 😈🌊</div>
-      <div class="entry-box"><strong>Example:</strong> With rising rent on one side and low salary on the other, he is between the devil and the deep sea.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Variant yaad rakho: 'Between Scylla and Charybdis' ya 'Between a rock and a hard place' — sabka same matlab hai!</div>
+<article class="entry-card is-locked">
+      <h2>45. Between the devil and the deep sea <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article></section>
 </main>
 <footer class="site-footer">

@@ -33,10 +33,6 @@ try {
     --text-muted: light-dark(#3b4a62, #cbd5e1);
     --brand: light-dark(#4338ca, #a5b4fc);
     --brand-solid: #4f46e5;
-    --ok-bg: light-dark(#dcfce7, #064e3b);
-    --ok: light-dark(#15803d, #6ee7b7);
-    --bad-bg: light-dark(#fee2e2, #450a0a);
-    --bad: light-dark(#b91c1c, #fca5a5);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.62; }
@@ -52,13 +48,17 @@ try {
   .hero { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 20px; padding: 1.5rem; margin-block-end: 1.5rem; }
   .hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 1.25rem + 1vw, 2.05rem); line-height: 1.2; text-wrap: balance; }
   .hero p { margin: 0 0 1rem; color: var(--text-muted); font-size: 1rem; max-width: 72ch; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
   .cta-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--brand-solid); color: #fff; text-decoration: none; font-weight: 800; padding: 0.62rem 1.2rem; border-radius: 999px; }
+  .pro-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; text-decoration: none; font-weight: 800; padding: 0.62rem 1.2rem; border-radius: 999px; }
   .entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
   .entry-card { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .entry-card.is-locked { border-color: light-dark(#f59e0b, #b45309); }
   .entry-card h2 { margin: 0; font-size: 1.18rem; font-weight: 800; color: var(--text); }
   .entry-hi { font-weight: 700; color: var(--brand); margin: 0; }
   .entry-meta { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
   .entry-box { background: var(--bg-soft); border-radius: 10px; padding: 0.55rem 0.75rem; font-size: 0.88rem; }
+  .lock-cta-box { background: linear-gradient(135deg, light-dark(#fef3c7, #3b2307), var(--bg-soft)); border: 1.5px dashed light-dark(#f59e0b, #b45309); border-radius: 12px; padding: 0.85rem; text-align: center; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin-block-start: auto; }
   .prose-card { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 18px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
   .prose-card h2 { margin: 0.6rem 0 0.2rem; font-size: 1.22rem; }
   .prose-card p, .prose-card li { color: var(--text-muted); margin: 0; }
@@ -84,8 +84,11 @@ try {
 <main class="page-wrap">
   <section class="hero">
     <h1>Fixed Prepositions — SSC Error &amp; Cloze Test Rules (45 Entries)</h1>
-    <p>Crack SSC Error Spotting and Sentence Improvement with exact fixed-preposition pairs, zero-preposition verbs, and wrong-vs-right comparisons.</p>
-    <a class="cta-btn" href="./?tab=prepositions">⚡ Practice in Interactive Visual Lab →</a>
+    <p>Day 1 (all 15) + first 5 cards per new day FREE! Unlock all 45 preposition rules with VocabNiti Pro (₹39).</p>
+    <div class="btn-row">
+      <a class="cta-btn" href="./?tab=prepositions">⚡ Practice Free Cards in Visual Lab →</a>
+      <a class="pro-btn" href="./?unlock=1">👑 Unlock All Pro Cards — ₹39</a>
+    </div>
   </section>
   <section class="entries-grid" aria-label="Fixed Prepositions — SSC Error &amp; Cloze Test Rules"><article class="entry-card">
       <h2>1. Abide BY</h2>
@@ -267,95 +270,85 @@ try {
       <div class="entry-box"><strong>Example:</strong> The train arrived AT the station on time; she arrived IN Mumbai last night.</div>
       <div class="entry-box"><strong>SSC Trap:</strong> DOUBLE SSC TRAP: 'arrived to the station' ❌ | 'reached at the station' ❌ (Sahi: reached the station)!</div>
     </article>
-<article class="entry-card">
-      <h2>21. Ashamed OF</h2>
-      <p class="entry-hi">शर्मिंदा होना</p>
-      <p class="entry-meta">Apni kisi galti ya buri harkat par sharm mehsoos karna — hamesha OF chipkega!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Formula: Ashamed + OF + [Behavior / Action / V-ing]</div>
-      <div class="entry-box"><strong>Trick:</strong> Ghamand aur Sharam dono judwaa bhai hain — ek hi maa 'OF' ke bete: Proud OF my body / result ↔ Ashamed OF my browser history! 🙈</div>
-      <div class="entry-box"><strong>Example:</strong> You should be ashamed OF speaking rudely to your elders.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC Trap: 'ashamed from his act' ❌ ya 'ashamed for' ❌ → Sirf ASHAMED OF!</div>
+<article class="entry-card is-locked">
+      <h2>21. Ashamed OF <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>22. Avail (oneself) OF</h2>
-      <p class="entry-hi">मौके का फायदा उठाना</p>
-      <p class="entry-meta">Golden chance ya offer ka poora laabh uthana — isme 2 cheezein compulsory hain: reflexive pronoun + OF!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Formula: Avail + [myself/yourself/himself...] + OF + [Chance]</div>
-      <div class="entry-box"><strong>Trick:</strong> AVAIL akela kabhi ghoomne nahi jaata — hamesha apne saath ek bodyguard (myself/yourself/himself) + OF ko pakad ke chalta hai! 🚪✨</div>
-      <div class="entry-box"><strong>Example:</strong> Every student should avail himself OF this free mock-test opportunity.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> DOUBLE SSC TRAP: 'avail the chance' ❌ (himself aur OF dono gayab!) → 'avail YOURSELF OF the chance' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>22. Avail (oneself) OF <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>23. Aware OF  vs  Absorbed IN</h2>
-      <p class="entry-hi">जानकार होना (OF) / पूरी तरह डूबा (IN)</p>
-      <p class="entry-meta">Kisi fact/khabar ki jaankari hona = Aware OF; kisi book/kaam ke ANDAR poora doob jana = Absorbed IN!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Pair: Aware/Ignorant → OF | Absorbed/Engrossed/Interested → IN</div>
-      <div class="entry-box"><strong>Trick:</strong> Dhyan rakho: Alert bande har khatre se = Aware OF; par jo apni duniya/phone/book me poora dooba ho = Absorbed IN! 📖🔍</div>
-      <div class="entry-box"><strong>Example:</strong> He was not aware OF the rule because he was completely absorbed IN his phone.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC Trap: 'aware about' ❌ (Sahi: aware OF!) | 'absorbed with studies' ❌ (Sahi: absorbed IN!)!</div>
+<article class="entry-card is-locked">
+      <h2>23. Aware OF  vs  Absorbed IN <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>24. Aloof FROM</h2>
-      <p class="entry-hi">अलग-थलग / दूर रहना</p>
-      <p class="entry-meta">Kisi galat mahaul, jhagde ya buri sangat se chupchaap alag-door rehna!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Formula: Aloof + FROM + [Crowd / Bad company / Politics]</div>
-      <div class="entry-box"><strong>Trick:</strong> A-LOOF = A-LONE + OFF! Party, gossip ya bure doston se door rehne wali saari gang (Aloof, Abstain, Away, Apart) hamesha FROM leti hai! 🚶‍♂️</div>
-      <div class="entry-box"><strong>Example:</strong> During exam season, he stays aloof FROM social media distractions.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC Trap: 'aloof of politics' ❌ → Sahi: ALOOF FROM politics!</div>
+<article class="entry-card is-locked">
+      <h2>24. Aloof FROM <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>25. Atone FOR</h2>
-      <p class="entry-hi">गलती/पाप का प्रायश्चित करना</p>
-      <p class="entry-meta">Pehle kuch bura kar diya ho, to ab achha kaam karke uski bharpai / prayaschit karna!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Formula: Atone + FOR + [Sin / Mistake / Past error]</div>
-      <div class="entry-box"><strong>Trick:</strong> A-TONE = Apni TONE sudhar kar galti/paap ka prayaschit karna! Jis kaand ka prayaschit karna ho uske aage FOR lagao = Atone FOR! 🪙🙏</div>
-      <div class="entry-box"><strong>Example:</strong> He donated to charity to atone FOR his past selfishness.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC Trap: 'atone of his sins' ❌ → Sahi: ATONE FOR his sins!</div>
+<article class="entry-card is-locked">
+      <h2>25. Atone FOR <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>26. Answerable TO (person) FOR (work)</h2>
-      <p class="entry-hi">किसी के प्रति (TO) किसी काम के लिए (FOR) जवाबदेह</p>
-      <p class="entry-meta">Boss KO jawab dena = TO; aur kaam ya galti KE LIYE jawab dena = FOR!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Formula: Answerable / Accountable / Responsible + TO [Boss] + FOR [Task]</div>
-      <div class="entry-box"><strong>Trick:</strong> Apologize aur Answerable ek hi formula se chalte hain: KISKO jawab dena hai (Mummy/Boss) → TO | KIS kaand ke liye → FOR! 📋</div>
-      <div class="entry-box"><strong>Example:</strong> Every officer is answerable TO the public FOR the use of tax money.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC Trap: 'answerable for the principal' ❌ (Boss = TO, Kaam = FOR — ulta mat karna!)</div>
+<article class="entry-card is-locked">
+      <h2>26. Answerable TO (person) FOR (work) <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>27. Blind IN (eye) vs Blind TO (faults)</h2>
-      <p class="entry-hi">एक आँख से अंधा (IN) / गलती अनदेखी (TO)</p>
-      <p class="entry-meta">Sachmuch aankh ki dikkat ho = IN (left/right eye); kisi ki galti jaan-boojh kar ignore kare = TO!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Split Rule: Physical eye → IN | Ignored defect → TO | Both eyes → OF</div>
-      <div class="entry-box"><strong>Trick:</strong> Aankh ke ANDAR chot ho = Blind IN left eye 👁️; par pyaar/moh me ladki ya bete ki galtiyan bilkul andekhi kar do = Blind TO faults! ❤️🙈</div>
-      <div class="entry-box"><strong>Example:</strong> The old man is blind IN one eye, yet the coach is never blind TO team mistakes.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC Fill-in-the-blank ka pyara sawal: 'blind ___ her son's faults' → TO! ('IN' sirf aankh ke liye!)</div>
+<article class="entry-card is-locked">
+      <h2>27. Blind IN (eye) vs Blind TO (faults) <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>28. Die OF vs FROM vs FOR</h2>
-      <p class="entry-hi">बीमारी (OF) / कारण (FROM) / देश (FOR)</p>
-      <p class="entry-meta">Bimari/bhookh = OF | Chot/overwork/external reason = FROM | Desh/kurbaani = FOR!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> 3-Way Map: Disease → OF | External Injury → FROM | Country → FOR</div>
-      <div class="entry-box"><strong>Trick:</strong> 3 Maut ke 3 Routes: Andar ki bimari/bhookh = Die OF | Bahar ki chot/overwork = Die FROM | Desh/pyaar ke liye jaan dena = Die FOR! 🇮🇳</div>
-      <div class="entry-box"><strong>Example:</strong> He died OF malaria; his uncle died FROM a road injury; soldiers die FOR the nation.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC Favorite Trap: 'died FROM cancer' ❌ (Sahi: died OF cancer!) • 'died OF an accident' ❌ (FROM/IN!).</div>
+<article class="entry-card is-locked">
+      <h2>28. Die OF vs FROM vs FOR <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>29. Married TO  (Active = Ø!)</h2>
-      <p class="entry-hi">से शादी होना (TO — WITH नहीं!)</p>
-      <p class="entry-meta">Passive me (is/was married) hamesha TO lagta hai! Active me (Ram married Sita) koi preposition nahi!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Split: Active 'Ram married Sita Ø' | Passive 'Sita was married TO Ram'</div>
-      <div class="entry-box"><strong>Trick:</strong> Shaadi me lagta hai 'WITH (saath)', par English grammar kehti hai jab tak 'TO' (bandhan) na ho shaadi adhoori! (Active: Ram married Sita = Ø!). 💍</div>
-      <div class="entry-box"><strong>Example:</strong> Riya is married TO a pilot. (Active: Riya married a pilot.)</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> TOP 3 SSC TRAP: 'married WITH a doctor' ❌❌❌ → Sahi: 'married TO a doctor' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>29. Married TO  (Active = Ø!) <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>30. Good AT  vs  Weak IN</h2>
-      <p class="entry-hi">किसी विषय/स्किल में अच्छा (AT) / कमज़ोर (IN)</p>
-      <p class="entry-meta">Achha/Expert skill dikhani ho to AT (good AT Maths); kamzori subject me batani ho to IN (weak IN Maths)!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Pair: Good / Bad / Quick / Slow → AT | Weak / Expert / Fluent → IN</div>
-      <div class="entry-box"><strong>Trick:</strong> Teer ki tarah ek pakki skill pe nishana = Good / Adept AT; bade subject ya topic ke andar ghus ke dubki lagana = Weak / Poor IN! 🎯</div>
-      <div class="entry-box"><strong>Example:</strong> He is good AT reasoning and English, though weak IN trigonometry.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SSC Error Trap: 'she is good IN English' ❌ → Sahi: 'she is good AT English' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>30. Good AT  vs  Weak IN <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
 <article class="entry-card">
       <h2>31. Prefer TO  (vs Rather THAN)</h2>
@@ -402,95 +395,85 @@ try {
       <div class="entry-box"><strong>Example:</strong> Always listen to your teacher's advice if you want to avoid silly exam errors.</div>
       <div class="entry-box"><strong>SSC Trap:</strong> 'I am listening music' ❌❌ → Sahi: 'listening TO music' ✅! Aur 'Hear to me' ❌ → 'Hear me' ✅!</div>
     </article>
-<article class="entry-card">
-      <h2>36. Comply WITH</h2>
-      <p class="entry-hi">नियम / आदेश का पालन करना</p>
-      <p class="entry-meta">Kisi order, rule, law ya policy ko bina bahane ke maan lena aur uske hisaab se chalna — hamesha WITH leta hai!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> COM (saath) + PLY → WITH (rules)</div>
-      <div class="entry-box"><strong>Trick:</strong> 'COM' = saath = WITH! Rules ke saath kadam mila ke chalna = Comply WITH! (Teeno Rule-brothers yaad: Abide BY, Adhere TO, Comply WITH). 📜</div>
-      <div class="entry-box"><strong>Example:</strong> Every factory must comply with the new safety and pollution guidelines.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> RULE TRIO MIXUP ❌: 'Abide BY' ✅ | 'Adhere TO' ✅ | 'Comply WITH' ✅ — teeno ke prep swap karke SSC confuse karta hai!</div>
+<article class="entry-card is-locked">
+      <h2>36. Comply WITH <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>37. Yield TO  /  Succumb TO</h2>
-      <p class="entry-hi">दबाव / बीमारी / लालच के आगे झुक जाना</p>
-      <p class="entry-meta">Jab pressure, dushman, lalach ya bimari ke aage insaan haar maan le ya jhuk jaye — dono verbs hamesha TO lete hain!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Surrender Gang: Yield TO = Succumb TO = Surrender TO = Give in TO</div>
-      <div class="entry-box"><strong>Trick:</strong> Haar maanne wali saari verbs (Yield, Succumb, Surrender, Give in) ek hi boss ko salam karti hain = TO! Temptation ke aage jhukna = Succumb TO! 🏳️</div>
-      <div class="entry-box"><strong>Example:</strong> Never succumb to fear before the exam; great leaders never yield to pressure.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 'Succumb with injuries' ❌❌ ya 'Yield against pressure' ❌! Hamesha 'succumbed TO his injuries' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>37. Yield TO  /  Succumb TO <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>38. Wait FOR  (vs Await Ø)</h2>
-      <p class="entry-hi">इंतज़ार करना ('Await' बिना FOR के!)</p>
-      <p class="entry-meta">Ek hi matlab ke do bhai: 'WAIT' bina 'FOR' nahi reh sakta, par 'AWAIT' ke andar 'FOR' pehle se ghusa hai isliye AWAIT = ZERO Prep!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> WAIT + FOR  =  AWAIT + Ø (Zero Prep!)</div>
-      <div class="entry-box"><strong>Trick:</strong> AWAIT ke andar 'FOR' pehle se chhupa baitha hai — isliye Waiting FOR = Awaiting Ø! Email me 'Awaiting for your reply' likhna sabse bada paap hai! 📧</div>
-      <div class="entry-box"><strong>Example:</strong> We are waiting for the SSC CGL notification (or We are awaiting the notification).</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> TOP SSC TRAP: 'I am awaiting for your reply' ❌❌! Ya to 'waiting FOR' ya sirf 'awaiting'!</div>
+<article class="entry-card is-locked">
+      <h2>38. Wait FOR  (vs Await Ø) <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>39. Dispose OF  (Single F!)</h2>
-      <p class="entry-hi">नष्ट करना / बेच देना / निपटाना</p>
-      <p class="entry-meta">Purana saman bech dena, kachra phenkna ya kisi kaam ko niptana — bolne me 'dispose off' lagta hai, par asli English me SINGLE 'OF' aata hai!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> DISPOSE + O-F (sirf ek F! ❌ O-F-F)</div>
-      <div class="entry-box"><strong>Trick:</strong> Kachra ya purana saman ghar se bahar phenkne me sirf 1 halka 'OF' kaafi hai — double 'FF' wala 'Dispose OFF' bolne se exam me number phenka jata hai! 🗑️</div>
-      <div class="entry-box"><strong>Example:</strong> The municipality must dispose of plastic waste safely instead of burning it.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 90% LOG GALAT KARTE HAIN: 'Dispose OFF the garbage' ❌❌! Sahi: 'Dispose OF' (sirf ek F) ✅!</div>
+<article class="entry-card is-locked">
+      <h2>39. Dispose OF  (Single F!) <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>40. Investigate Ø  (vs Enquire INTO)</h2>
-      <p class="entry-hi">मामले की जाँच करना ('Investigate INTO' ❌)</p>
-      <p class="entry-meta">Police kisi case ki jaanch kare to 'Enquire INTO' aur 'Look INTO' me INTO lagta hai — par 'Investigate' apne andar 'INTO' rakhta hai, isliye Ø Prep!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Enquire INTO = Look INTO = Investigate Ø</div>
-      <div class="entry-box"><strong>Trick:</strong> INVESTIGATE itna bada officer word hai ki apne saath 'INTO' chamcha nahi rakhta (Ø)! Sirf Look INTO aur Enquire INTO ko INTO chahiye! 🕵️</div>
-      <div class="entry-box"><strong>Example:</strong> CBI is investigating the leak case (or looking into / enquiring into the case).</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> SABSE FAMOUS ERROR: 'Police are investigating into the murder' ❌❌! 'into' kaat do — sirf 'investigating the murder'!</div>
+<article class="entry-card is-locked">
+      <h2>40. Investigate Ø  (vs Enquire INTO) <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>41. Agree WITH / TO / ON</h2>
-      <p class="entry-hi">सहमत होना (व्यक्ति=WITH | प्रस्ताव=TO | मुद्दे=ON)</p>
-      <p class="entry-meta">AGREE ek word hai par 3 prep leta hai: Kisi insaan se = WITH | Kisi plan/proposal se = TO | Kisi ek point/date par = ON!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Person = WITH  |  Proposal/Offer = TO  |  Point/Date = ON</div>
-      <div class="entry-box"><strong>Trick:</strong> 3-in-1 Marriage/Deal Rule: Dost/GF se agree = WITH 🤝 | Shaadi ke proposal/terms se = TO 📜 | Date/Location par = ON 📅!</div>
-      <div class="entry-box"><strong>Example:</strong> I agree with you, so I agree to your proposal and we agree on Monday morning.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 'I agree with your proposal' ❌ (ya 'agree to you' ❌)! Person = WITH, Proposal = TO pakka yaad rakho!</div>
+<article class="entry-card is-locked">
+      <h2>41. Agree WITH / TO / ON <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>42. Part WITH (thing) vs FROM (person)</h2>
-      <p class="entry-hi">अलग होना (चीज़ = WITH | इंसान = FROM)</p>
-      <p class="entry-meta">Agar apni pyaari cheez, bike ya paison se alag hona pade to 'Part WITH'; par agar kisi dost/maa-baap (insaan) se bidaai ho to 'Part FROM'!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Cheez/Paisa (Thing) = Part WITH  |  Insaan (Person) = Part FROM</div>
-      <div class="entry-box"><strong>Trick:</strong> Cheez ya paise se bichhadna = Part WITH (phone/bike); jab insaan ya jaan-e-jigar se bidaai ho = Part FROM! (Ek hi joke me dono yaad!). 💔💸</div>
-      <div class="entry-box"><strong>Example:</strong> A miser cannot part with a single rupee, and it is hard to part from old hostel friends.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Ulta mat karna: 'parted with her parents' ❌ → 'parted FROM her parents' ✅! 'parted from his watch' ❌ → 'parted WITH his watch' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>42. Part WITH (thing) vs FROM (person) <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>43. Beware OF</h2>
-      <p class="entry-hi">सावधान / होशियार रहना (हमेशा OF!)</p>
-      <p class="entry-meta">Kisi khatre, kutte, thag ya fraud call se savdhaan rehna — BEWARE ke saath duniya me sirf aur sirf OF lagta hai!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> BEWARE + OF (Alert Gang!)</div>
-      <div class="entry-box"><strong>Trick:</strong> Hindi 'Kutton SE savdhaan' dekh kar 'FROM' ❌ mat lagana! Gate pe bhi likha rehta hai: 'BEWARE OF DOGS' (ya fake girls/boys scams) = Always OF! 🐕⚠️</div>
-      <div class="entry-box"><strong>Example:</strong> Beware of pickpockets in crowded metro stations and fake job messages.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 'Beware from dogs' ❌❌ (Hindi 'se' ki wajah se trap) → Gate par bhi likha hota hai: 'BEWARE OF DOGS' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>43. Beware OF <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>44. Deal IN (business) vs WITH (handle)</h2>
-      <p class="entry-hi">व्यापार करना (IN) vs निपटना / व्यवहार करना (WITH)</p>
-      <p class="entry-meta">Agar kisi cheez (rice, books, gold) ka dhandha/business ho to 'Deal IN'; kisi insaan, customer ya problem ko handle karna ho to 'Deal WITH'!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Goods / Business (Samagri) = IN  |  Person / Problem = WITH</div>
-      <div class="entry-box"><strong>Trick:</strong> Dukaan ke ANDAR (IN) maal bikta hai → Deal IN clothes/crypto; jabki mushkil customer ya nakhre wali GF ko sambhalna → Deal WITH! 🛒🤝</div>
-      <div class="entry-box"><strong>Example:</strong> Her uncle deals in spices, and knows how to deal with tough customers calmly.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 'He deals with garments' ❌ (garments bechna hai!) → Sahi: 'deals IN garments' ✅! 'Deal the matter' ❌ → 'deal WITH the matter' ✅!</div>
+<article class="entry-card is-locked">
+      <h2>44. Deal IN (business) vs WITH (handle) <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>45. Injurious / Detrimental / Congenial TO</h2>
-      <p class="entry-hi">हानिकारक / लाभदायक होना (हमेशा TO!)</p>
-      <p class="entry-meta">Fayda karne wale words (Beneficial, Conducive, Congenial) aur nuksan karne wale (Injurious, Harmful, Detrimental) — sab TO lete hain!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Fayda / Nuksan Group (Injurious / Harmful / Conducive / Fatal) + TO</div>
-      <div class="entry-box"><strong>Trick:</strong> Theatre me aane wali line yaad hai na?! 'Smoking is injurious TO health' — kabhi FOR nahi dekha! Saare fayda/nuksan wale words (Harmful/Beneficial) = TO! 🍿</div>
-      <div class="entry-box"><strong>Example:</strong> Excessive screen time is detrimental to eyesight, while morning air is conducive to good health.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 'Stress is injurious for health' ❌❌ (Hindi 'ke liye' dekh ke FOR mat lagana!) → Hamesha TO ✅!</div>
+<article class="entry-card is-locked">
+      <h2>45. Injurious / Detrimental / Congenial TO <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article></section>
 </main>
 <footer class="site-footer">

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="How to contact VocabNiti for feedback, corrections, word requests, or copyright inquiries.">
+<meta name="description" content="How to contact VocabNiti for feedback, Pro Pass queries, corrections, or word requests.">
 <meta property="og:title" content="Contact &amp; Feedback | VocabNiti">
-<meta property="og:description" content="How to contact VocabNiti for feedback, corrections, word requests, or copyright inquiries.">
+<meta property="og:description" content="How to contact VocabNiti for feedback, Pro Pass queries, corrections, or word requests.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://siddhantupadhyay80-tech.github.io/vocabniti/contact.html">
 <link rel="canonical" href="https://siddhantupadhyay80-tech.github.io/vocabniti/contact.html">
@@ -33,10 +33,6 @@ try {
     --text-muted: light-dark(#3b4a62, #cbd5e1);
     --brand: light-dark(#4338ca, #a5b4fc);
     --brand-solid: #4f46e5;
-    --ok-bg: light-dark(#dcfce7, #064e3b);
-    --ok: light-dark(#15803d, #6ee7b7);
-    --bad-bg: light-dark(#fee2e2, #450a0a);
-    --bad: light-dark(#b91c1c, #fca5a5);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.62; }
@@ -52,13 +48,17 @@ try {
   .hero { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 20px; padding: 1.5rem; margin-block-end: 1.5rem; }
   .hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 1.25rem + 1vw, 2.05rem); line-height: 1.2; text-wrap: balance; }
   .hero p { margin: 0 0 1rem; color: var(--text-muted); font-size: 1rem; max-width: 72ch; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
   .cta-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--brand-solid); color: #fff; text-decoration: none; font-weight: 800; padding: 0.62rem 1.2rem; border-radius: 999px; }
+  .pro-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; text-decoration: none; font-weight: 800; padding: 0.62rem 1.2rem; border-radius: 999px; }
   .entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
   .entry-card { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .entry-card.is-locked { border-color: light-dark(#f59e0b, #b45309); }
   .entry-card h2 { margin: 0; font-size: 1.18rem; font-weight: 800; color: var(--text); }
   .entry-hi { font-weight: 700; color: var(--brand); margin: 0; }
   .entry-meta { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
   .entry-box { background: var(--bg-soft); border-radius: 10px; padding: 0.55rem 0.75rem; font-size: 0.88rem; }
+  .lock-cta-box { background: linear-gradient(135deg, light-dark(#fef3c7, #3b2307), var(--bg-soft)); border: 1.5px dashed light-dark(#f59e0b, #b45309); border-radius: 12px; padding: 0.85rem; text-align: center; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin-block-start: auto; }
   .prose-card { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 18px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
   .prose-card h2 { margin: 0.6rem 0 0.2rem; font-size: 1.22rem; }
   .prose-card p, .prose-card li { color: var(--text-muted); margin: 0; }
@@ -83,16 +83,19 @@ try {
 </header>
 <main class="page-wrap">
   <section class="hero">
-    <h1>Contact &amp; Word Requests</h1>
-    <p>Found a typo, want to suggest a tricky SSC PYQ word, or have a partnership query?</p>
-    <a class="cta-btn" href="./?tab=ows">⚡ Practice in Interactive Visual Lab →</a>
+    <h1>Contact &amp; Pro Support</h1>
+    <p>Need help activating Pro Pass, found a typo, or want to suggest a tricky SSC PYQ word?</p>
+    <div class="btn-row">
+      <a class="cta-btn" href="./?tab=ows">⚡ Practice Free Cards in Visual Lab →</a>
+      <a class="pro-btn" href="./?unlock=1">👑 Unlock All Pro Cards — ₹39</a>
+    </div>
   </section>
   <article class="prose-card">
     <h2>How to Reach Us</h2>
-    <p>We welcome word suggestions, exam trap corrections, and feedback from SSC aspirants and educators.</p>
+    <p>We welcome word suggestions, Pro Pass support requests, exam trap corrections, and feedback from SSC aspirants.</p>
     <ul>
-      <li><strong>GitHub Issues / Community Feedback:</strong> Submit word requests or corrections directly via the public repository issues tab (<a href="https://github.com/siddhantupadhyay80-tech/vocabniti/issues" rel="noopener noreferrer" target="_blank">vocabniti feedback tracker</a>).</li>
-      <li><strong>Custom Domain Contact Note:</strong> When connecting a custom domain (such as <code>vocabniti.in</code>), replace this contact block with your dedicated support email address (e.g., <code>hello@vocabniti.in</code>).</li>
+      <li><strong>GitHub Issues / Community Support:</strong> Submit word requests or corrections directly via the public repository issues tab (<a href="https://github.com/siddhantupadhyay80-tech/vocabniti/issues" rel="noopener noreferrer" target="_blank">vocabniti feedback tracker</a>).</li>
+      <li><strong>Custom Domain Contact Note:</strong> When connecting your payment link or custom domain (such as <code>vocabniti.in</code>), replace this contact block with your dedicated support email / WhatsApp support link.</li>
     </ul>
   </article>
 </main>

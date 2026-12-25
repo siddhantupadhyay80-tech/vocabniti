@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="VocabNiti — Free Visual SSC English Vocabulary platform for CGL, CHSL, CPO & MTS. Learn One Word Substitution, Idioms, Fixed Prepositions & Phrasal Verbs with original diagrams, flowcharts, Hinglish tricks & quizzes.">
+<meta name="description" content="VocabNiti — Visual SSC English Vocabulary platform for CGL, CHSL, CPO & MTS. Day 1 fully free + daily free previews with custom diagrams, flowcharts, Hinglish tricks & quizzes.">
 <meta property="og:title" content="VocabNiti — Visual SSC English Vocabulary Lab">
-<meta property="og:description" content="180+ Visual SSC Vocabulary Cards with custom cartoon diagrams, step flowcharts, Hindi/Hinglish memory tricks, SSC Trap Hunter & Rapid Sprint.">
+<meta property="og:description" content="Master SSC English Vocabulary visually with custom cartoon diagrams, flowcharts, Hinglish tricks, Trap Hunter Quiz & Rapid Sprint.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siddhantupadhyay80-tech.github.io/vocabniti/">
 <link rel="canonical" href="https://siddhantupadhyay80-tech.github.io/vocabniti/">
@@ -641,6 +641,78 @@ try {
     .foot-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
+  .pro-pill-btn {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #ffffff;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    padding: 0.46rem 0.95rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(234,88,12,0.28);
+  }
+  .pro-pill-btn:hover { filter: brightness(1.07); }
+  .pro-pill-btn.is-active {
+    background: linear-gradient(135deg, #16a34a, #059669);
+    box-shadow: 0 4px 12px rgba(5,150,105,0.26);
+  }
+  .vocab-card.is-pro-locked { position: relative; }
+  .pro-blur-preview {
+    padding: 1rem 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .pro-skeleton-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    filter: blur(5px);
+    user-select: none;
+    pointer-events: none;
+    opacity: 0.5;
+    padding: 0.85rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-soft);
+    border: 1px dashed var(--border-strong);
+  }
+  .pro-skel-bar { block-size: 13px; border-radius: 999px; background: var(--border-strong); }
+  .pro-gate-box {
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+    text-align: center;
+    background: linear-gradient(135deg, light-dark(#fef3c7, #3b2307), var(--bg-elev-2));
+    border: 1.5px solid light-dark(#f59e0b, #b45309);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    align-items: center;
+  }
+  .pro-gate-box h4 { margin: 0; font-size: 1.04rem; font-weight: 800; color: var(--text); }
+  .pro-gate-box p { margin: 0; font-size: 0.88rem; color: var(--text-muted); line-height: 1.45; }
+  .pro-price-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, light-dark(#eef2ff, #1e1b4b), light-dark(#fef3c7, #3b2307));
+    border: 1.5px solid var(--brand);
+  }
+  .pro-price-tag { font-size: 1.9rem; font-weight: 900; color: var(--brand); line-height: 1; }
+  .pro-notice-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding: 0.82rem 1.1rem; border-radius: var(--radius-md); margin-block-end: 1rem;
+    background: linear-gradient(135deg, light-dark(#fef3c7, #2b1a07), var(--bg-elev));
+    border: 1.5px solid light-dark(#f59e0b, #b45309);
+    font-size: 0.92rem;
+  }
+  .pro-notice-strip[hidden] { display: none; }
   .site-footer {
     max-width: 1440px;
     margin-inline: auto;
@@ -663,7 +735,7 @@ try {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem;
     padding-block-start: 1rem; border-block-start: 1px solid var(--border); font-size: 0.84rem;
   }
-  @media print { .site-footer { display: none !important; } }
+  @media print { .site-footer, .pro-notice-strip, .pro-pill-btn { display: none !important; } }
 </style>
 </head>
 <body>
@@ -721,7 +793,7 @@ try {
       <div class="brand-mark" aria-hidden="true">🧠</div>
       <div>
         <h1>VocabNiti</h1>
-        <p class="brand-sub" id="versionLabel">Visual SSC Vocab • 180 Dual-Visual Cards</p>
+        <p class="brand-sub" id="versionLabel">Day 1 Full Free + Daily Preview • Pro ₹39</p>
       </div>
     </div>
     <div class="header-search">
@@ -731,6 +803,7 @@ try {
     </div>
     <div class="header-actions">
       <span class="progress-pill" id="headerProgress" aria-live="polite">✅ 0/180</span>
+      <button type="button" class="pro-pill-btn" id="proTriggerBtn">👑 Unlock Pro ₹39</button>
       <button type="button" class="icon-btn" id="fullscreenBtn" aria-pressed="false">⛶ Full Screen</button>
       <button type="button" class="icon-btn" id="openSettingsBtn">⚙️ Settings</button>
     </div>
@@ -745,6 +818,8 @@ try {
     <article class="stat-tile"><div class="stat-top"><span>🚀 Phrasal Verbs</span><span id="statPv">0/30</span></div><div class="stat-value" id="statPvPct">0%</div><div class="mini-bar"><span class="bar-pv" id="barPv" style="inline-size:0%"></span></div></article>
     <article class="stat-tile"><div class="stat-top"><span>🔁 Revise Needed</span><span id="statStar">⭐ 0</span></div><div class="stat-value" id="statRevise">0</div><div class="mini-bar"><span class="bar-ok" id="barOverall" style="inline-size:0%"></span></div></article>
   </section>
+
+  <div class="pro-notice-strip" id="proNoticeStrip"><span>🎁 <strong>Free Access:</strong> Day 1 ke poore <strong>60 cards</strong> + Day 2 &amp; Day 3 ke <strong>5-5 cards/section</strong> (100 Cards Total) FREE! Baaki <strong>80 Pro Cards</strong> sirf <strong>₹39</strong> me unlock karein.</span><div class="btn-row"><button type="button" class="pro-pill-btn" id="bannerProBtn">🔓 Unlock All ₹39</button></div></div>
 
   <div class="tabs-wrapper">
     <div class="tablist" focusgroup="tablist nomemory" aria-label="Vocabulary sections">
@@ -879,6 +954,53 @@ try {
     <span>Independent study portal; not affiliated with SSC (ssc.gov.in).</span>
   </div>
 </footer>
+
+
+<dialog id="proDialog" closedby="any" aria-labelledby="proTitle">
+  <div class="dlg-header">
+    <h1 id="proTitle">👑 VocabNiti Pro Pass</h1>
+    <form method="dialog"><button type="submit" class="icon-btn" value="close" autofocus>✖ Close</button></form>
+  </div>
+  <div class="dlg-body">
+    <div id="proBuyBox" style="display:flex;flex-direction:column;gap:0.9rem;">
+      <section class="pro-price-hero">
+        <div>
+          <h2 style="margin:0 0 0.25rem;font-size:1.15rem;">Unlock All 180+ Cards &amp; Daily Batches</h2>
+          <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Day 1 (60 cards) + har naye din ke 5 cards/section hamesha FREE! Baki sab <strong>₹39</strong> me unlock karein.</p>
+        </div>
+        <div class="pro-price-tag">₹39</div>
+      </section>
+      <section class="dlg-section">
+        <h2>✨ Pro Pass Me Kya Milega?</h2>
+        <ul style="margin:0;padding-inline-start:1.2rem;display:flex;flex-direction:column;gap:0.35rem;font-size:0.93rem;">
+          <li><strong>All 80 Locked Pro Cards Open</strong> (Day 2, Day 3 &amp; aane wale har din ke cards)</li>
+          <li><strong>100% Copyright-Free Dual Visuals</strong> (Custom Cartoon SVG + Memory Flowchart)</li>
+          <li><strong>Full SSC Trap Hunter + Rapid Swipe Sprint</strong> sabhi words par</li>
+          <li>One-time pocket-friendly study pass — koi monthly subscription nahi!</li>
+        </ul>
+        <div class="btn-row" style="margin-top:0.35rem;">
+          <a id="proPayLinkBtn" class="pro-pill-btn" style="text-decoration:none;display:inline-flex;align-items:center;" target="_blank" rel="noopener noreferrer">💳 Pay ₹39 &amp; Get Pro Key →</a>
+        </div>
+        <p id="proPayHint" style="font-size:0.86rem;font-weight:700;color:var(--brand);margin:0;"></p>
+      </section>
+      <section class="dlg-section">
+        <h2>🔑 Pehle Se Pro Key Hai? Yahan Daalein:</h2>
+        <form id="proKeyForm" class="btn-row">
+          <label for="proKeyInput" class="sr-only">Enter Pro Pass Key</label>
+          <input id="proKeyInput" type="text" required autocomplete="off" placeholder="Enter Pro Pass Key" style="flex:1;min-width:190px;padding:0.55rem 0.8rem;border-radius:10px;border:1.5px solid var(--border-strong);background:var(--bg-elev);font-weight:700;text-transform:uppercase;">
+          <button type="submit" class="btn-primary">✅ Activate Pro</button>
+        </form>
+        <p id="proKeyMsg" role="status" style="font-size:0.9rem;font-weight:700;margin:0;"></p>
+      </section>
+    </div>
+    <div id="proActiveBox" hidden>
+      <section class="dlg-section" style="border-color:var(--ok-border);background:var(--ok-bg);">
+        <h2>🎉 Aapka VocabNiti Pro Pass Active Hai!</h2>
+        <p>Sabhi 180 cards, Dual Visuals, SSC Trap Hunter aur Rapid Sprint ab 100% unlocked hain. All the best for SSC! 🚀</p>
+      </section>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="detailDialog" closedby="any" aria-labelledby="detailTitle">
   <div class="dlg-header">
@@ -7217,8 +7339,11 @@ const STORE_KEYS = {
   "custom": "vocabniti_custom_v1",
   "theme": "vocabniti_theme",
   "fontScale": "vocabniti_fontScale",
-  "quiz": "vocabniti_quiz_v1"
+  "quiz": "vocabniti_quiz_v1",
+  "pro": "vocabniti_pro_v1"
 };
+const PRO_SETTINGS = {"priceInr":39,"freePerCatAfterDay1":5,"paymentUrl":"","validKeyHashes":[3082632159,738763612,2526431683,1859754156],"lockedIds":["ows-018","ows-019","ows-020","ows-021","ows-022","ows-023","ows-024","ows-028","ows-029","ows-030","idiom-018","idiom-019","idiom-020","idiom-021","idiom-022","idiom-023","idiom-024","idiom-028","idiom-029","idiom-030","prep-018","prep-019","prep-020","prep-021","prep-022","prep-023","prep-024","prep-028","prep-029","prep-030","pv-018","pv-019","pv-020","pv-021","pv-022","pv-023","pv-024","pv-028","pv-029","pv-030","ows-036","ows-037","ows-038","ows-039","ows-040","ows-041","ows-042","ows-043","ows-044","ows-045","idiom-036","idiom-037","idiom-038","idiom-039","idiom-040","idiom-041","idiom-042","idiom-043","idiom-044","idiom-045","prep-036","prep-037","prep-038","prep-039","prep-040","prep-041","prep-042","prep-043","prep-044","prep-045","pv-036","pv-037","pv-038","pv-039","pv-040","pv-041","pv-042","pv-043","pv-044","pv-045"]};
+const PRO_LOCKED_SET = new Set(PRO_SETTINGS.lockedIds);
 const SR_STEPS = [1, 3, 7, 15, 30];
 
 function loadJSON(key, fallback) {
@@ -7240,6 +7365,81 @@ const CAT_META = {
 };
 
 function getAllItems() { return [...VOCAB_DATA, ...customCards]; }
+
+let isProUnlocked = (() => {
+  try { return localStorage.getItem(STORE_KEYS.pro) === "1"; } catch (_) { return false; }
+})();
+
+function hashProKey(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h >>> 0;
+}
+
+function isCardLocked(item) {
+  if (!item || isProUnlocked) return false;
+  return PRO_LOCKED_SET.has(item.id);
+}
+
+function syncProUI() {
+  const pill = document.getElementById("proTriggerBtn");
+  const strip = document.getElementById("proNoticeStrip");
+  if (pill) {
+    pill.textContent = isProUnlocked ? "👑 Pro Active" : `👑 Unlock Pro ₹${PRO_SETTINGS.priceInr}`;
+    pill.classList.toggle("is-active", isProUnlocked);
+  }
+  if (strip) strip.hidden = isProUnlocked;
+}
+
+function openProModal() {
+  const dlg = document.getElementById("proDialog");
+  const msg = document.getElementById("proKeyMsg");
+  const activeBox = document.getElementById("proActiveBox");
+  const buyBox = document.getElementById("proBuyBox");
+  if (msg) msg.textContent = "";
+  if (activeBox) activeBox.hidden = !isProUnlocked;
+  if (buyBox) buyBox.hidden = isProUnlocked;
+  const payBtn = document.getElementById("proPayLinkBtn");
+  if (payBtn) {
+    if (PRO_SETTINGS.paymentUrl) {
+      payBtn.href = PRO_SETTINGS.paymentUrl;
+      payBtn.onclick = null;
+    } else {
+      payBtn.href = "contact.html";
+      payBtn.onclick = (e) => {
+        e.preventDefault();
+        document.getElementById("proPayHint").textContent = "💳 Payment link setup chal raha hai — tab tak Contact page ya owner se Pro Key lekar neeche daalein!";
+      };
+    }
+  }
+  dlg.showModal();
+}
+
+function activateProKey(rawKey) {
+  const clean = String(rawKey || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+  const msgEl = document.getElementById("proKeyMsg");
+  if (!clean) {
+    msgEl.textContent = "⚠️ Pehle apna Pro Pass Key daalein.";
+    return;
+  }
+  if (PRO_SETTINGS.validKeyHashes.includes(hashProKey(clean))) {
+    isProUnlocked = true;
+    try { localStorage.setItem(STORE_KEYS.pro, "1"); } catch (_) {}
+    syncProUI();
+    updateStatsUI();
+    renderAllVocabGrids();
+    if (uiState.activeTab === "quiz") renderNextQuizQuestion();
+    msgEl.textContent = "🎉 Pro Pass Activated! Sabhi 180 cards aur full quizzes khul gaye hain!";
+    showToast("👑 VocabNiti Pro Unlocked! Enjoy all cards!");
+    setTimeout(() => { const d = document.getElementById("proDialog"); if (d.open) d.close(); }, 900);
+  } else {
+    msgEl.textContent = "❌ Invalid Pro Key. Sahi key check karke dubara try karein.";
+  }
+}
+
 function getItemState(id) {
   const e = progressMap[id];
   return { status: e && e.status ? e.status : "learning", starred: Boolean(e && e.starred) };
@@ -7445,6 +7645,40 @@ function setItemState(id, patch) {
 }
 
 function buildVocabCard(item) {
+  if (isCardLocked(item)) {
+    const meta = CAT_META[item.category] || CAT_META.ows;
+    const bLabel = (VOCAB_BATCHES.find(b => b.id === item.batch) || { label: "Pro" }).label.split(":")[0];
+    return el("article", { className: "vocab-card is-pro-locked", dataset: { id: item.id, batch: item.batch } }, [
+      el("header", { className: "card-head" }, [
+        el("div", { className: "badge-row" }, [
+          el("span", { className: `badge ${item.type==="PYQ"?"badge-pyq":"badge-exp"}`, textContent: item.type==="PYQ"?"★ SSC PYQ":"⚡ Expected" }),
+          el("span", { className: "badge badge-batch", textContent: bLabel }),
+          el("span", { className: "badge badge-status is-revise", textContent: "🔒 PRO" })
+        ]),
+        el("div", { className: "term-row" }, [
+          el("div", {}, [
+            el("h3", { className: "term-title", textContent: item.term }),
+            el("div", { className: "term-pron", textContent: `${meta.icon} ${meta.label} • Pro Card` })
+          ])
+        ])
+      ]),
+      el("div", { className: "pro-blur-preview" }, [
+        el("div", { className: "pro-skeleton-lines", "aria-hidden": "true" }, [
+          el("div", { className: "pro-skel-bar", style: "inline-size:68%;" }),
+          el("div", { className: "pro-skel-bar", style: "inline-size:94%;" }),
+          el("div", { className: "pro-skel-bar", style: "inline-size:82%;" }),
+          el("div", { className: "pro-skel-bar", style: "inline-size:56%;" })
+        ]),
+        el("div", { className: "pro-gate-box" }, [
+          el("h4", { textContent: "🔒 VocabNiti Pro Card" }),
+          el("p", { textContent: `Dual Cartoon Diagram, Memory Flowchart, Desi Trick aur SSC Trap sirf ₹${PRO_SETTINGS.priceInr} Pro Pass me unlock karein!` }),
+          el("div", { className: "btn-row", style: "justify-content:center;margin-top:0.25rem;" }, [
+            el("button", { type: "button", className: "pro-pill-btn", textContent: `🔓 Unlock Pro ₹${PRO_SETTINGS.priceInr}`, onclick: openProModal })
+          ])
+        ])
+      ])
+    ]);
+  }
   const st = getItemState(item.id);
   const meta = CAT_META[item.category] || CAT_META.ows;
   const hideAnswer = uiState.recallMode && !uiState.revealedIds.has(item.id);
@@ -7690,7 +7924,7 @@ let sprintState = { deck: [], index: 0, flipped: false, yaad: 0, revise: 0 };
 function getQuizPool() {
   const cat = document.getElementById("quizCategory").value;
   const pt = document.getElementById("quizPool").value;
-  return getAllItems().filter(it => (cat === "all" || it.category === cat) && (pt !== "weak" || getItemState(it.id).status !== "mastered") && ((pt !== "PYQ" && pt !== "Expected") || it.type === pt));
+  return getAllItems().filter(it => !isCardLocked(it) && (cat === "all" || it.category === cat) && (pt !== "weak" || getItemState(it.id).status !== "mastered") && ((pt !== "PYQ" && pt !== "Expected") || it.type === pt));
 }
 function updateQuizScoreUI() {
   document.getElementById("quizScoreText").textContent = `Score: ${quizStats.correct} / ${quizStats.total}`;
@@ -7746,8 +7980,9 @@ function renderTrapHunterQuestion() {
   const arena = document.getElementById("quizArena"); arena.textContent = ""; quizAnswered = false;
   const all = getAllItems();
   const poolIds = new Set(getQuizPool().map(it => it.id));
-  let candidates = TRAP_HUNTER_BANK.filter(q => poolIds.has(q.id));
-  if (!candidates.length) candidates = TRAP_HUNTER_BANK;
+  const freeTrapPool = TRAP_HUNTER_BANK.filter(q => isProUnlocked || !PRO_LOCKED_SET.has(q.id));
+  let candidates = freeTrapPool.filter(q => poolIds.has(q.id));
+  if (!candidates.length) candidates = freeTrapPool;
   const qObj = candidates[Math.floor(Math.random() * candidates.length)];
   const target = all.find(it => it.id === qObj.id) || all[0];
   currentQuizItem = target;
@@ -7801,7 +8036,7 @@ function renderTrapHunterQuestion() {
 
 function startSprintDeck() {
   let pool = getQuizPool();
-  if (!pool.length) pool = getAllItems();
+  if (!pool.length) pool = getAllItems().filter(it => !isCardLocked(it));
   const deck = [...pool].sort(() => Math.random() - 0.5).slice(0, 20);
   sprintState = { deck, index: 0, flipped: false, yaad: 0, revise: 0 };
   currentQuizItem = deck[0] || null;
@@ -7967,6 +8202,7 @@ function handleQuizAnswer(btn, chosen, target, box, fb) {
 const detailDialog = document.getElementById("detailDialog");
 const settingsDialog = document.getElementById("settingsDialog");
 function openDetailModal(item) {
+  if (isCardLocked(item)) { openProModal(); return; }
   document.getElementById("detailTitle").textContent = `${item.term} — ${item.hindi}`;
   const body = document.getElementById("detailBody"); body.textContent = "";
   const chat = getDesiChat(item);
@@ -8140,10 +8376,18 @@ updateQuizScoreUI();
 renderAllVocabGrids();
 renderRootGalaxy();
 renderPhrasalGalaxy("PUT");
+syncProUI();
+document.getElementById("proTriggerBtn").addEventListener("click", openProModal);
+document.getElementById("bannerProBtn").addEventListener("click", openProModal);
+document.getElementById("proKeyForm").addEventListener("submit", e => {
+  e.preventDefault();
+  activateProKey(document.getElementById("proKeyInput").value);
+});
 try {
-  const qp = new URLSearchParams(window.location.search).get("tab");
-  const tBtn = qp && tabButtons.find(b => b.dataset.tab === qp);
+  const qp = new URLSearchParams(window.location.search);
+  const tBtn = qp.get("tab") && tabButtons.find(b => b.dataset.tab === qp.get("tab"));
   if (tBtn) selectTab(tBtn);
+  if (qp.get("unlock") === "1" && !isProUnlocked) openProModal();
 } catch (_) {}
 </script>
 </body>

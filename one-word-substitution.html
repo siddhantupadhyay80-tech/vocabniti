@@ -33,10 +33,6 @@ try {
     --text-muted: light-dark(#3b4a62, #cbd5e1);
     --brand: light-dark(#4338ca, #a5b4fc);
     --brand-solid: #4f46e5;
-    --ok-bg: light-dark(#dcfce7, #064e3b);
-    --ok: light-dark(#15803d, #6ee7b7);
-    --bad-bg: light-dark(#fee2e2, #450a0a);
-    --bad: light-dark(#b91c1c, #fca5a5);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.62; }
@@ -52,13 +48,17 @@ try {
   .hero { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 20px; padding: 1.5rem; margin-block-end: 1.5rem; }
   .hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 1.25rem + 1vw, 2.05rem); line-height: 1.2; text-wrap: balance; }
   .hero p { margin: 0 0 1rem; color: var(--text-muted); font-size: 1rem; max-width: 72ch; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
   .cta-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--brand-solid); color: #fff; text-decoration: none; font-weight: 800; padding: 0.62rem 1.2rem; border-radius: 999px; }
+  .pro-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; text-decoration: none; font-weight: 800; padding: 0.62rem 1.2rem; border-radius: 999px; }
   .entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
   .entry-card { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .entry-card.is-locked { border-color: light-dark(#f59e0b, #b45309); }
   .entry-card h2 { margin: 0; font-size: 1.18rem; font-weight: 800; color: var(--text); }
   .entry-hi { font-weight: 700; color: var(--brand); margin: 0; }
   .entry-meta { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
   .entry-box { background: var(--bg-soft); border-radius: 10px; padding: 0.55rem 0.75rem; font-size: 0.88rem; }
+  .lock-cta-box { background: linear-gradient(135deg, light-dark(#fef3c7, #3b2307), var(--bg-soft)); border: 1.5px dashed light-dark(#f59e0b, #b45309); border-radius: 12px; padding: 0.85rem; text-align: center; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin-block-start: auto; }
   .prose-card { background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: 18px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
   .prose-card h2 { margin: 0.6rem 0 0.2rem; font-size: 1.22rem; }
   .prose-card p, .prose-card li { color: var(--text-muted); margin: 0; }
@@ -83,11 +83,14 @@ try {
 </header>
 <main class="page-wrap">
   <section class="hero">
-    <h1>One Word Substitution (OWS) — Complete SSC PYQ Notes (45 Entries)</h1>
-    <p>High-frequency SSC CGL, CHSL, CPO &amp; MTS One Word Substitutions explained with Greek/Latin roots, funny Hinglish memory tricks, examples, and common exam traps.</p>
-    <a class="cta-btn" href="./?tab=ows">⚡ Practice in Interactive Visual Lab →</a>
+    <h1>One Word Substitution (OWS) — SSC PYQ Notes (45 Entries)</h1>
+    <p>Day 1 (all 15) + first 5 cards per new day FREE! Unlock all 45 OWS visual cards &amp; traps with VocabNiti Pro (₹39).</p>
+    <div class="btn-row">
+      <a class="cta-btn" href="./?tab=ows">⚡ Practice Free Cards in Visual Lab →</a>
+      <a class="pro-btn" href="./?unlock=1">👑 Unlock All Pro Cards — ₹39</a>
+    </div>
   </section>
-  <section class="entries-grid" aria-label="One Word Substitution (OWS) — Complete SSC PYQ Notes"><article class="entry-card">
+  <section class="entries-grid" aria-label="One Word Substitution (OWS) — SSC PYQ Notes"><article class="entry-card">
       <h2>1. Philanthropist</h2>
       <p class="entry-hi">मानव-प्रेमी / परोपकारी</p>
       <p class="entry-meta">Wo ameer/achha insaan jo insaaniyat se pyaar kare aur gareebon ki madad (paisa/time daan) kare.</p>
@@ -267,95 +270,85 @@ try {
       <div class="entry-box"><strong>Example:</strong> Even the smartest scientists are not infallible; everyone makes mistakes.</div>
       <div class="entry-box"><strong>SSC Trap:</strong> Spelling SSC trap: I-N-F-A-L-L-I-B-L-E (double 'L'!). Aur 'Fallible' matlab jo galti kar sakta ho!</div>
     </article>
-<article class="entry-card">
-      <h2>21. Ambiguous</h2>
-      <p class="entry-hi">अस्पष्ट / अनेकार्थी (Confusing)</p>
-      <p class="entry-meta">Aisi baat ya line jiske 2-2 matlab nikal sakte hon — samajh hi na aaye asli kya hai!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> AMBI (dono / both) + AGERE (chalana)</div>
-      <div class="entry-box"><strong>Trick:</strong> AMBI (Dono) + MEANING! Jab ladki message me likhe 'Fine. Kar lo jo karna hai.' — ab samajh nahi aa raha permission hai ya dhamki = Ambiguous! 😵‍💫</div>
-      <div class="entry-box"><strong>Example:</strong> His ambiguous reply left everyone wondering whether he agreed or refused.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Direct opposite SSC me aata hai: Explicit / Lucid / Unambiguous (bilkul saaf-suthra clear)!</div>
+<article class="entry-card is-locked">
+      <h2>21. Ambiguous <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>22. Mercenary</h2>
-      <p class="entry-hi">भाड़े का सैनिक / सिर्फ पैसे का भूखा</p>
-      <p class="entry-meta">Wo banda jise desh, dosti ya ethics se koi matlab nahi — bas ₹₹₹ do, kisi ke liye bhi kaam karega!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> MERCES (Latin: wages / mazdoori-paisa)</div>
-      <div class="entry-box"><strong>Trick:</strong> 'MERI SALARY' — na dil, na dosti, na wafa; jo sirf ₹₹₹ dekh ke kisi ke bhi pallu me ghus jaye = Mercenary (paise ka bhookha)! 💰🐍</div>
-      <div class="entry-box"><strong>Example:</strong> The greedy ruler hired mercenary soldiers who fought only for gold.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Volunteer (bina paise khushi se help) iska ulta hai; Amateur (shauk se, paise ke liye nahi) ≠ Mercenary!</div>
+<article class="entry-card is-locked">
+      <h2>22. Mercenary <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>23. Affidavit</h2>
-      <p class="entry-hi">शपथ-पत्र (कोर्ट में लिखित बयान)</p>
-      <p class="entry-meta">Stamp paper par sign aur kasam (oath) khaa kar diya gaya official written statement!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> Latin 'affidare' = usne kasam / vishwas dilaya (FID = trust!)</div>
-      <div class="entry-box"><strong>Trick:</strong> Jab sirf zubaan ('Kasam se bhai!') pe koi vishwas na kare, aur court stamp paper par likh ke sign maange = Affidavit! 📜🖋️</div>
-      <div class="entry-box"><strong>Example:</strong> The candidate submitted a signed affidavit confirming his age and address.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Spelling Trap: A-F-F-I-D-A-V-I-T (double 'F', single 'D'!).</div>
+<article class="entry-card is-locked">
+      <h2>23. Affidavit <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>24. Acumen</h2>
-      <p class="entry-hi">कुशाग्रता / तेज़ सूझबूझ</p>
-      <p class="entry-meta">Sahi waqt par tez dimag laga kar smart aur sahi decision lene ki power!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> ACU (sharp / nokila — jaise Acute angle!)</div>
-      <div class="entry-box"><strong>Trick:</strong> ACUTE (teekha) + MEN = Tez chhuri jaisa dimag! Jo 2 second me samajh jaye saamne wala kaam nikalwa raha hai ya sach me dost hai = Acumen! 🧠⚡</div>
-      <div class="entry-box"><strong>Example:</strong> Her sharp business acumen turned the small shop into a national brand.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Acumen (dimagi samajh — positive!) ≠ Cunning (chalaak/dhokhebazi wala dimag!).</div>
+<article class="entry-card is-locked">
+      <h2>24. Acumen <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>25. Aesthetic</h2>
-      <p class="entry-hi">सौंदर्यबोध / कलात्मक सुंदरता</p>
-      <p class="entry-meta">Khubsoorati, design aur kala (art) ki samajh — jo dekhne me aankhon ko sukoon de!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> AESTHESIS (Greek: feeling / sundarta mehsoos karna)</div>
-      <div class="entry-box"><strong>Trick:</strong> Instagram pe ₹300 ki sadhi chai peeke ₹500 wala photo khichwana — sirf sundarta, lighting aur style ki parakh = Aesthetic! 📸✨</div>
-      <div class="entry-box"><strong>Example:</strong> The architect balanced strong walls with an aesthetic rooftop garden.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Spelling Trap: A-E-S-T-H-E-T-I-C ('AE' shuru me! Aur 'Ascetic' = sanyasi/tyaagi — DONO bilkul alag hain!)</div>
+<article class="entry-card is-locked">
+      <h2>25. Aesthetic <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>26. Allegory</h2>
-      <p class="entry-hi">रूपक / नीति-कथा (छुपा संदेश)</p>
-      <p class="entry-meta">Aisi story ya poem jisme upar se jaanwar/characters hon, par andar se bada moral/political message chhupa ho!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> ALLOS (doosra) + AGORIA (bolna) = Kuch aur bolkar gehra matlab batana!</div>
-      <div class="entry-box"><strong>Trick:</strong> ALL + STORY! Oopar-oopar se kachhua-khargosh ya pyaar ki kahani sunao, par andar ek gehra life lesson/politics chhupa ho = Allegory! 🐢📖</div>
-      <div class="entry-box"><strong>Example:</strong> George Orwell's 'Animal Farm' is a famous political allegory.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Allegory (lambi chhupi-matlab wali story) ≠ Metaphor (1 line me tulna) ≠ Parable (chhoti moral katha)!</div>
+<article class="entry-card is-locked">
+      <h2>26. Allegory <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>27. Adjournment</h2>
-      <p class="entry-hi">स्थगन (कार्यवाही रोककर टालना)</p>
-      <p class="entry-meta">Sansad (Parliament) ya court ki meeting ko beech me rok kar kisi aur din/time par shift karna!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> AD (tak) + JOUR (French: din / journey)</div>
-      <div class="entry-box"><strong>Trick:</strong> Judge bole 'Court adjourned!' ya GF bole 'Aaj mood nahi, kal baat karenge' — matlab meeting rok ke agli tarikh pe taalna = Adjournment! 🔨📅</div>
-      <div class="entry-box"><strong>Example:</strong> The speaker announced an adjournment of the house until Monday morning.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Adjournment (meeting/court rokna) ≠ Prorogation (President dwara poora session samapt karna)!</div>
+<article class="entry-card is-locked">
+      <h2>27. Adjournment <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>28. Pedestrian</h2>
-      <p class="entry-hi">पैदल यात्री</p>
-      <p class="entry-meta">Jo bina gaadi, bike ya auto ke sadak par apne pairon se chal kar ja raha ho!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> PED (pair / foot — jaise Pedal!)</div>
-      <div class="entry-box"><strong>Trick:</strong> Cycle ka PEDAL pairon se chalta hai → jo gadi-ghoda chhod kar apni dono taangon par road naape = Pedestrian (paidal yatri)! 🚶</div>
-      <div class="entry-box"><strong>Example:</strong> Always slow down near zebra crossings so pedestrians can cross safely.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Secondary meaning (Adj): 'pedestrian writing/speech' = bilkul boring, dull, aam (no spark)!</div>
+<article class="entry-card is-locked">
+      <h2>28. Pedestrian <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>29. Teetotaler</h2>
-      <p class="entry-hi">मद्यत्यागी (शराब बिल्कुल न पीने वाला)</p>
-      <p class="entry-meta">Wo saaf-suthre swabhav wala insaan jo chahe party ho ya shaadi — sharab ko haath bhi na lagaye!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> T-TOTAL (Total zero alcohol — 'T' stands for Total!)</div>
-      <div class="entry-box"><strong>Trick:</strong> 'TEA-TOTALER' — dost party me bottle kholein, aur banda full swag me bole 'Apun to sirf Adrak TEA piyega!' = Teetotaler (0% daru)! ☕🚫🍺</div>
-      <div class="entry-box"><strong>Example:</strong> Even at grand weddings, my uncle remains a strict teetotaler.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Spelling Trap: T-E-E-T-O-T-A-L-E-R (shuru me double 'EE', ek 'L' — UK: double 'LL' teetotaller dono valid!).</div>
+<article class="entry-card is-locked">
+      <h2>29. Teetotaler <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>30. Veteran</h2>
-      <p class="entry-hi">अनुभवी / दिग्गज व्यक्ति</p>
-      <p class="entry-meta">Wo ustaad jise apne kaam, khel ya fauj me saalon ka gehra tajurba ho (jaise Dhoni ya senior soldier)!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> VETUS (Latin: purana / seasoned)</div>
-      <div class="entry-box"><strong>Trick:</strong> Jo kisi field/exam/pyaar ke saare mausam (weather) dekh ke pakka khiladi ban chuka ho = Veteran (purana ustaad)! 🎖️</div>
-      <div class="entry-box"><strong>Example:</strong> The veteran cricket player guided the young team calmly in the final.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Confuse mat hona: Veterinarian (jaanwaron ka doctor = VET) ≠ Veteran (lamba experience wala ustaad)!</div>
+<article class="entry-card is-locked">
+      <h2>30. Veteran <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-2)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
 <article class="entry-card">
       <h2>31. Ambidextrous</h2>
@@ -402,95 +395,85 @@ try {
       <div class="entry-box"><strong>Example:</strong> Because of claustrophobia, she always takes the stairs instead of the crowded elevator.</div>
       <div class="entry-box"><strong>SSC Trap:</strong> 'Claustrophobia' (band jagah) ≠ 'Agoraphobia' (khuli/bheed jagah ka dar) — SSC me ulta option deta hai!</div>
     </article>
-<article class="entry-card">
-      <h2>36. Somnambulist</h2>
-      <p class="entry-hi">नींद में चलने वाला व्यक्ति</p>
-      <p class="entry-meta">Wo insaan jo gehri neend me sote-sote bistar se uth kar chalne lage aur subah use kuch yaad na rahe!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> SOMN (neend/sleep) + AMBUL (chalna/walk)</div>
-      <div class="entry-box"><strong>Trick:</strong> SOMN (Neend) + AMBUL (Chalna)! Raat ko sapne me ex ko dhoondhte-dhoondhte bed se uth ke chhat pe pahunch jana = Somnambulist! 😴🚶</div>
-      <div class="entry-box"><strong>Example:</strong> We locked the balcony door because her younger brother is a somnambulist.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 'Somnambulist' (neend me CHALNA) ≠ 'Somniloquist' (neend me BOLNA — LOQU = bolna)!</div>
+<article class="entry-card is-locked">
+      <h2>36. Somnambulist <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>37. Numismatist</h2>
-      <p class="entry-hi">पुराने सिक्कों को इकट्ठा व अध्ययन करने वाला</p>
-      <p class="entry-meta">Jisko purane aur naye desh-videsh ke sikke (coins), notes aur medals jama karne ka shauk aur gyan ho.</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> NUMISMA (coin/sikka) + IST (specialist)</div>
-      <div class="entry-box"><strong>Trick:</strong> NUM = Number! Duniya ₹2000 ke note ginti hai, par ye ustaad 100 saal purane chandi ke sikke aur medals collect karke khush hota hai = Numismatist! 🪙</div>
-      <div class="entry-box"><strong>Example:</strong> The numismatist paid ₹50,000 for a rare Mughal silver coin.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> TOP SSC TRAP: 'Numismatist' (Coins 🪙) ≠ 'Philatelist' (Postage Stamps ✉️) — 100% repeat hota hai!</div>
+<article class="entry-card is-locked">
+      <h2>37. Numismatist <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>38. Calligraphy</h2>
-      <p class="entry-hi">सुंदर हस्तलेखन (सुलेख) की कला</p>
-      <p class="entry-meta">Pen ya brush se motiyon jaisi sundar, stylish aur saaf-suthri writing likhne ki kala.</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> CALLI (beautiful/sundar) + GRAPH (likhna)</div>
-      <div class="entry-box"><strong>Trick:</strong> CALLI (Sundar) + GRAPH (Likhai)! Doctor ki prescription = Cacography (gandi), par love-letter wali motiyon jaisi likhai = Calligraphy! ✒️💌</div>
-      <div class="entry-box"><strong>Example:</strong> She used golden calligraphy to write names on the wedding cards.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 'Calligraphy' (sundar likhai) ≠ 'Cacography' (gandi/kharab spelling-writing) ≠ 'Cartography' (maps banana)!</div>
+<article class="entry-card is-locked">
+      <h2>38. Calligraphy <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>39. Gregarious</h2>
-      <p class="entry-hi">मिलनसार / झुंड में रहने वाला</p>
-      <p class="entry-meta">Khushmizaj insaan ya jaanwar jo akela rehne ke bajaye doston/parivar/jhund ke saath mil-jul kar rehna pasand kare.</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> GREG (jhund / flock / group)</div>
-      <div class="entry-box"><strong>Trick:</strong> GREG = GROUP / GARBA! Jisko akele chai peene me maut aaye aur har waqt 10 doston ka jhund saath chahiye = Gregarious (full party animal)! 🎉👥</div>
-      <div class="entry-box"><strong>Example:</strong> Dolphins and college hostel friends are naturally gregarious.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 'Gregarious' (milansaar) ≠ 'Recluse / Solitary' (akela rehne wala)!</div>
+<article class="entry-card is-locked">
+      <h2>39. Gregarious <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>40. Anarchy</h2>
-      <p class="entry-hi">अराजकता (बिना सरकार/कानून की स्थिति)</p>
-      <p class="entry-meta">Desh ya jagah jahan koi sarkar, police ya kanoon na bache — har taraf loot-paat aur afra-tafri machi ho.</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> AN (nahi / no) + ARCHY (shasan / rule)</div>
-      <div class="entry-box"><strong>Trick:</strong> AN (No) + ARCHY (Shasan)! Jis din hostel warden aur mummy-papa dono chhutti pe hon — ghar me bina rule wala full jungleraj = Anarchy! 🚨🔥</div>
-      <div class="entry-box"><strong>Example:</strong> After the king fled, the city fell into complete anarchy.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Governance Trio: 'Anarchy' (no rule) ≠ 'Autocracy' (1 ruler/dictator) ≠ 'Monarchy' (King/Queen) ≠ 'Oligarchy' (few rich)!</div>
+<article class="entry-card is-locked">
+      <h2>40. Anarchy <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>41. Incorrigible</h2>
-      <p class="entry-hi">जिसे सुधारा न जा सके (बेकाबू आदत वाला)</p>
-      <p class="entry-meta">Aisi pakki buri aadat ya insaan jisko kitna bhi samjhao, daanto ya saza do, wo kabhi sudhar nahi sakta!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> IN (nahi) + CORRIG (correct/sudharna) + IBLE</div>
-      <div class="entry-box"><strong>Trick:</strong> IN (No) + CORRECT! 10 baar block ho kar bhi naye account se message bheje — jise koi dawa ya danda sudhar hi na sake = Incorrigible! 🤦</div>
-      <div class="entry-box"><strong>Example:</strong> He is an incorrigible liar who never speaks the truth even under oath.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> 'Incorrigible' (jo sudhar na sake) ≠ 'Corrigible' (jise sudhara ja sake) ≠ 'Infallible' (jo galti na kare)!</div>
+<article class="entry-card is-locked">
+      <h2>41. Incorrigible <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>42. Posthumous</h2>
-      <p class="entry-hi">मरणोपरांत (मृत्यु के बाद मिलने वाला)</p>
-      <p class="entry-meta">Kisi ke marne ke baad milne wala inaam (jaise Param Vir Chakra), marne ke baad chhapne wali book ya paida hone wala bachcha.</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> POST (baad me) + HUMUS (mitti/zameen)</div>
-      <div class="entry-box"><strong>Trick:</strong> POST = Baad me! Zinda rehte hue koi puchhe bhi na, par marne ke baad medal, taareef aur kitab chhap jaye = Posthumous! 🎖️🪦</div>
-      <div class="entry-box"><strong>Example:</strong> Captain Vikram Batra received the Param Vir Chakra as a posthumous honour.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Spelling puchhi jaati hai: P-O-S-T-H-U-M-O-U-S (beech me silent 'H' zaroor lagana! ❌ 'Postumous').</div>
+<article class="entry-card is-locked">
+      <h2>42. Posthumous <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>43. Kleptomania</h2>
-      <p class="entry-hi">चोरी करने की मानसिक बीमारी / लत</p>
-      <p class="entry-meta">Aisi ajeeb mansik lat jisme ameer insaan bhi bina zarurat ke dukaan/dost ki chhoti cheezein chura leta hai!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> KLEPTO (chori/steal) + MANIA (junoon/paagalpan)</div>
-      <div class="entry-box"><strong>Trick:</strong> KLEPTO = Chori + MANIA = Junoon! Jeb me ₹50,000 hain fir bhi dost ka ₹10 wala pen ya hostel ki chappal gayab kar dene ki lat = Kleptomania! 👀</div>
-      <div class="entry-box"><strong>Example:</strong> Even though she was wealthy, her kleptomania made her pocket pens from stores.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> Mania Family: 'Kleptomania' (stealing) ≠ 'Pyromania' (aag lagana 🔥) ≠ 'Megalomania' (khud ko mahaan samajhna)!</div>
+<article class="entry-card is-locked">
+      <h2>43. Kleptomania <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>44. Connoisseur</h2>
-      <p class="entry-hi">कला, स्वाद या संगीत का असली पारखी</p>
-      <p class="entry-meta">Wo gehri samajh rakhne wala expert jo painting, chai, khana, ya music ki asli quality turant parakh le!</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> French CONNAITRE (achhe se jaanna / know)</div>
-      <div class="entry-box"><strong>Trick:</strong> 'KON + KNOW + SURE'! Jo ek ghoont chai ya 1 sur sunte hi bata de asli maal hai ya duplicate — art, khane aur swaad ka asli parkhi = Connoisseur! ☕🎨</div>
-      <div class="entry-box"><strong>Example:</strong> As a connoisseur of classical music, she spotted the wrong note immediately.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> DOUBLE TRAP (OWS + Spelling!): C-O-N-N-O-I-S-S-E-U-R (double 'N', double 'S', aur 'EUR' last me)! 'Novice / Amateur' iska ulta hai.</div>
+<article class="entry-card is-locked">
+      <h2>44. Connoisseur <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article>
-<article class="entry-card">
-      <h2>45. Honorary</h2>
-      <p class="entry-hi">अवैतनिक / बिना तनख्वाह सम्मान वाला पद</p>
-      <p class="entry-meta">Aisi naukri ya pad (post) jahan kaam/izzat ke badle koi salary (paise) nahi milti — sirf honour/samman hota hai.</p>
-      <div class="entry-box"><strong>Root / Rule:</strong> HONOUR (izzat) + ARY (seva bina paisa)</div>
-      <div class="entry-box"><strong>Trick:</strong> HONOUR = Izzat, Salary = ₹0! Bilkul college ke CR (Class Representative) jaisi post — izzat aur kaam full, par jeb me ₹0 = Honorary! (Ulta = Sinecure!). 🎖️</div>
-      <div class="entry-box"><strong>Example:</strong> Sachin Tendulkar was given the honorary rank of Group Captain in the IAF.</div>
-      <div class="entry-box"><strong>SSC Trap:</strong> CLASSIC EXAM PAIR: 'Honorary' (kaam/pad hai, salary ₹0) ≠ 'Sinecure' (kaam lagbhag ₹0, par salary full milti hai 💰)!</div>
+<article class="entry-card is-locked">
+      <h2>45. Honorary <span style="font-size:0.82rem;">🔒 PRO</span></h2>
+      <div class="lock-cta-box">
+        <p style="margin:0;font-weight:700;">Pro Preview Only (DAY-3)</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Cartoon Diagram, Hinglish Trick, Example &amp; SSC Trap unlock karein.</p>
+        <a class="pro-btn" style="padding:0.42rem 0.95rem;font-size:0.86rem;" href="./?unlock=1">🔓 Unlock ₹39</a>
+      </div>
     </article></section>
 </main>
 <footer class="site-footer">
