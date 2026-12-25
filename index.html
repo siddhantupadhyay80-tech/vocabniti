@@ -7419,7 +7419,7 @@ const STORE_KEYS = {
   "fontScale": "vocabniti_fontScale",
   "quiz": "vocabniti_quiz_v1"
 };
-const PRO_SETTINGS = {"priceInr":39,"freePerCatAfterDay1":5,"paymentUrl":"","adminEmail":"sachchidanandupadhyay215@gmail.com","lockedIds":["ows-018","ows-019","ows-020","ows-021","ows-022","ows-023","ows-024","ows-028","ows-029","ows-030","idiom-018","idiom-019","idiom-020","idiom-021","idiom-022","idiom-023","idiom-024","idiom-028","idiom-029","idiom-030","prep-018","prep-019","prep-020","prep-021","prep-022","prep-023","prep-024","prep-028","prep-029","prep-030","pv-018","pv-019","pv-020","pv-021","pv-022","pv-023","pv-024","pv-028","pv-029","pv-030","ows-036","ows-037","ows-038","ows-039","ows-040","ows-041","ows-042","ows-043","ows-044","ows-045","idiom-036","idiom-037","idiom-038","idiom-039","idiom-040","idiom-041","idiom-042","idiom-043","idiom-044","idiom-045","prep-036","prep-037","prep-038","prep-039","prep-040","prep-041","prep-042","prep-043","prep-044","prep-045","pv-036","pv-037","pv-038","pv-039","pv-040","pv-041","pv-042","pv-043","pv-044","pv-045"]};
+const PRO_SETTINGS = {"priceInr":39,"freePerCatAfterDay1":5,"paymentUrl":"https://topmate.io/sachchidanand_upadhyay/2482086","adminEmail":"sachchidanandupadhyay215@gmail.com","lockedIds":["ows-018","ows-019","ows-020","ows-021","ows-022","ows-023","ows-024","ows-028","ows-029","ows-030","idiom-018","idiom-019","idiom-020","idiom-021","idiom-022","idiom-023","idiom-024","idiom-028","idiom-029","idiom-030","prep-018","prep-019","prep-020","prep-021","prep-022","prep-023","prep-024","prep-028","prep-029","prep-030","pv-018","pv-019","pv-020","pv-021","pv-022","pv-023","pv-024","pv-028","pv-029","pv-030","ows-036","ows-037","ows-038","ows-039","ows-040","ows-041","ows-042","ows-043","ows-044","ows-045","idiom-036","idiom-037","idiom-038","idiom-039","idiom-040","idiom-041","idiom-042","idiom-043","idiom-044","idiom-045","prep-036","prep-037","prep-038","prep-039","prep-040","prep-041","prep-042","prep-043","prep-044","prep-045","pv-036","pv-037","pv-038","pv-039","pv-040","pv-041","pv-042","pv-043","pv-044","pv-045"]};
 const PRO_LOCKED_SET = new Set(PRO_SETTINGS.lockedIds);
 const SR_STEPS = [1, 3, 7, 15, 30];
 
@@ -7517,15 +7517,21 @@ function openProModal() {
   syncProUI();
   const payBtn = document.getElementById("proPayLinkBtn");
   if (payBtn) {
+    const hintEl = document.getElementById("proPayHint");
     if (PRO_SETTINGS.paymentUrl) {
       payBtn.href = PRO_SETTINGS.paymentUrl;
       payBtn.onclick = null;
+      if (hintEl) {
+        hintEl.textContent = currentAuthUser
+          ? `💡 Topmate checkout par apni yahi Gmail (${currentAuthUser.email}) likhein!`
+          : "💡 Checkout par wahi Gmail likhein jisse aap Step 1 me Google Login karenge.";
+      }
     } else {
       payBtn.href = "contact.html";
       payBtn.onclick = (e) => {
         e.preventDefault();
         const hintEmail = currentAuthUser ? ` Apni Gmail (${currentAuthUser.email}) ya Unique Code ke liye Contact/Admin se pay karein.` : " Pehle upar Google Sign-In karein, phir pay karke Unique Code daalein ya Admin ko Gmail bhejein.";
-        document.getElementById("proPayHint").textContent = "💳 Payment link jaldi add hoga —" + hintEmail;
+        if (hintEl) hintEl.textContent = "💳 Payment link jaldi add hoga —" + hintEmail;
       };
     }
   }
