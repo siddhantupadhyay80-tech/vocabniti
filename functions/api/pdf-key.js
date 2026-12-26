@@ -7,6 +7,8 @@ function getCorsHeaders(request) {
   const allowed =
     origin === 'https://vocabniti.pages.dev' ||
     /^https:\/\/[a-z0-9-]+\.vocabniti\.pages\.dev$/i.test(origin) ||
+    origin === 'https://vocabniti.web.app' ||
+    origin === 'https://vocabniti.firebaseapp.com' ||
     origin === 'https://siddhantupadhyay80-tech.github.io';
   return {
     'Access-Control-Allow-Origin': allowed ? origin : 'https://vocabniti.pages.dev',

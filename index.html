@@ -7629,7 +7629,7 @@ async function downloadEncryptedProPdf(binPath, fileName, btn) {
   if (statusEl) statusEl.textContent = "⏳ Pro verify karke colourful PDF taiyaar ki ja rahi hai...";
   try {
     const idToken = await window.__vnAuthActions.getIdToken();
-    const apiBase = window.location.hostname.endsWith("github.io") ? "https://vocabniti.pages.dev" : "";
+    const apiBase = /(github.io|web.app|firebaseapp.com)$/.test(window.location.hostname) ? "https://vocabniti.pages.dev" : "";
     const [keyRes, binRes] = await Promise.all([
       fetch(`${apiBase}/api/pdf-key`, { method: "POST", headers: { Authorization: `Bearer ${idToken}` } }),
       fetch(binPath)
