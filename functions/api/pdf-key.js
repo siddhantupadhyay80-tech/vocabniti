@@ -96,12 +96,13 @@ export async function onRequestPost(context) {
       return Response.json({ error: 'Pro Pass active nahi hai.' }, { status: 403, headers: cors });
     }
 
-    if (!context.env.PDF_AES_KEY) {
-      return Response.json({ error: 'PDF decryption key missing on server' }, { status: 500, headers: cors });
+    const cleanKey = String(context.env.PDF_AES_KEY || '').trim();
+    if (!/^[A-Za-z0-9+/=]{44}$/.test(cleanKey)) {
+      return Response.json({ error: 'PDF decryption key invalid or missing on server' }, { status: 500, headers: cors });
     }
 
     return Response.json(
-      { keyB64: context.env.PDF_AES_KEY },
+      { keyB64: cleanKey },
       { headers: { ...cors, 'Cache-Control': 'no-store' } }
     );
   } catch (err) {

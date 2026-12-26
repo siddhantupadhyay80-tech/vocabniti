@@ -7640,8 +7640,10 @@ async function downloadEncryptedProPdf(binPath, fileName, btn) {
     }
     if (!binRes.ok) throw new Error(`PDF file fetch failed (HTTP ${binRes.status})`);
     const { keyB64 } = await keyRes.json();
+    const cleanB64 = String(keyB64 || "").trim();
+    if (!/^[A-Za-z0-9+/=]{40,48}$/.test(cleanB64)) throw new Error("Server PDF key format invalid");
     const encBuf = new Uint8Array(await binRes.arrayBuffer());
-    const keyBin = Uint8Array.from(atob(keyB64), c => c.charCodeAt(0));
+    const keyBin = Uint8Array.from(atob(cleanB64), c => c.charCodeAt(0));
     const iv = encBuf.slice(0, 12);
     const cipherData = encBuf.slice(12);
     const cryptoKey = await crypto.subtle.importKey("raw", keyBin, { name: "AES-GCM" }, false, ["decrypt"]);
