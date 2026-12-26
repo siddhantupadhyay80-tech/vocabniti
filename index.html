@@ -694,6 +694,41 @@ try {
     box-shadow: 0 2px 6px rgba(15,23,42,0.08);
   }
   .google-btn:hover { background: #f8fafc; border-color: #4f46e5; }
+  .pdf-lib-intro {
+    border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; margin-block-end: 1.15rem;
+    background: linear-gradient(135deg, light-dark(#eef2ff, #1e1b4b), light-dark(#fff7ed, #2b1806));
+    border: 1.5px solid var(--border-strong);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem;
+  }
+  .pdf-lib-intro h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+  .pdf-lib-intro p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+  .pdf-lib-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1.1rem;
+  }
+  .pdf-day-card {
+    background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1.25rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.78rem;
+  }
+  .pdf-day-card.is-free-highlight { border-color: var(--ok-border); }
+  .pdf-day-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.65rem; }
+  .pdf-day-head h3 { margin: 0; font-size: 1.14rem; font-weight: 800; }
+  .pdf-badge-free {
+    background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border);
+    border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+  }
+  .pdf-badge-pro {
+    background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+    border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+  }
+  .pdf-meta-list {
+    margin: 0; padding-inline-start: 1.15rem; color: var(--text-muted); font-size: 0.9rem;
+    display: flex; flex-direction: column; gap: 0.28rem;
+  }
+  .pdf-btn-stack { display: flex; flex-direction: column; gap: 0.5rem; margin-block-start: auto; padding-block-start: 0.35rem; }
+  .pdf-dl-link {
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+    text-align: center;
+  }
   .field-hint { font-size: 0.84rem; color: var(--text-muted); margin: 0; }
   input:user-invalid { border-color: var(--bad) !important; }
   .pro-pill-btn {
@@ -876,7 +911,7 @@ try {
     <article class="stat-tile"><div class="stat-top"><span>🔁 Revise Needed</span><span id="statStar">⭐ 0</span></div><div class="stat-value" id="statRevise">0</div><div class="mini-bar"><span class="bar-ok" id="barOverall" style="inline-size:0%"></span></div></article>
   </section>
 
-  <div class="pro-notice-strip" id="proNoticeStrip"><span>🎁 <strong>Free Access:</strong> Day 1 ke <strong>60 cards</strong> + Day 2–3 ke <strong>5-5 cards/section</strong> (100 Cards Total) FREE! <strong>Google Login + ₹39</strong> me sabhi 80 Pro Cards har phone par hamesha ke liye kholein.</span><div class="btn-row"><button type="button" class="pro-pill-btn" id="bannerProBtn">🔓 Unlock All ₹39</button></div></div>
+  <div class="pro-notice-strip" id="proNoticeStrip"><span>🎁 <strong>Free Access:</strong> Day 1 ke <strong>60 cards + Printable PDF</strong> + Day 2–3 ke <strong>5-5 cards/section</strong> (100 Cards Total) FREE! <strong>Google Login + ₹39</strong> me sabhi Pro Cards + Full PDFs unlock karein.</span><div class="btn-row"><button type="button" class="btn-secondary" id="bannerPdfBtn">📄 Printable PDFs</button><button type="button" class="pro-pill-btn" id="bannerProBtn">🔓 Unlock All ₹39</button></div></div>
 
   <div class="tabs-wrapper">
     <div class="tablist" focusgroup="tablist nomemory" aria-label="Vocabulary sections">
@@ -886,6 +921,7 @@ try {
       <button type="button" id="tab-phrasal" data-tab="phrasal" aria-selected="false"><span aria-hidden="true">🚀</span> Phrasal Verbs <span class="tab-count" id="cnt-phrasal">45</span></button>
       <button type="button" id="tab-mindmaps" data-tab="mindmaps" aria-selected="false"><span aria-hidden="true">🌌</span> Mind-Maps &amp; Charts</button>
       <button type="button" id="tab-quiz" data-tab="quiz" aria-selected="false"><span aria-hidden="true">🎯</span> Quiz &amp; Sprint</button>
+      <button type="button" id="tab-pdfs" data-tab="pdfs" aria-selected="false"><span aria-hidden="true">📄</span> Printable PDFs</button>
     </div>
 
     <div class="filter-bar" id="sharedFilterBar">
@@ -969,6 +1005,76 @@ try {
           </div>
         </div>
       </div>
+
+      <div role="tabpanel" id="panel-pdfs" aria-labelledby="tab-pdfs" hidden="until-found">
+        <div class="panel-inner">
+          <section class="pdf-lib-intro">
+            <div>
+              <h2>📄 Day-Wise Printable Colourful Visual PDFs (A4 Notes)</h2>
+              <p>Har PDF me <strong>Cartoon SVG Diagrams + Step-by-Step Flowcharts + Desi Tricks + SSC Traps + Examples</strong> colourful A4 layout me hain — phone par padho ya print nikalo!</p>
+            </div>
+            <span class="pdf-badge-free">🖨️ A4 Print-Ready Colourful Edition</span>
+          </section>
+          <div class="pdf-lib-grid">
+            <article class="pdf-day-card is-free-highlight">
+              <div class="pdf-day-head">
+                <div>
+                  <h3>📅 Day 1: Core Super-Repeated</h3>
+                  <div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">60 Visual Cards • 21 Printable Pages</div>
+                </div>
+                <span class="pdf-badge-free">🎁 100% FREE</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>15 One Word + 15 Idioms + 15 Fixed Prep + 15 Phrasal Verbs</li>
+                <li>Har card par Dual Visuals (Cartoon/AI Art + Concept Flowchart)</li>
+                <li>Instant free PDF download — bina login ke</li>
+              </ul>
+              <div class="pdf-btn-stack">
+                <a class="btn-primary pdf-dl-link" href="pdfs/VocabNiti-Day-1-Free.pdf" download="VocabNiti-Day-1-Free.pdf">📥 Download Day 1 Full PDF (Free • 60 Cards)</a>
+              </div>
+            </article>
+
+            <article class="pdf-day-card">
+              <div class="pdf-day-head">
+                <div>
+                  <h3>📅 Day 2: High-Yield + Twins</h3>
+                  <div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">Preview: 20 Cards Free • Full Pro: 60 Cards</div>
+                </div>
+                <span class="pdf-badge-pro" id="pdfDay2Badge">👑 PRO ₹39</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>Confusing Phobia/Mania pairs + super-repeated Idioms &amp; Prep</li>
+                <li>Free Sample PDF me har section ke 5-5 cards (20 total)</li>
+                <li>Full 60-card Pro PDF sirf Pro students ke liye unlock hota hai</li>
+              </ul>
+              <div class="pdf-btn-stack">
+                <a class="btn-secondary pdf-dl-link" href="pdfs/VocabNiti-Day-2-Preview.pdf" download="VocabNiti-Day-2-Preview.pdf">📄 Download Free Preview PDF (20 Cards)</a>
+                <button type="button" class="pro-pill-btn" id="dlDay2ProBtn">🔒 Unlock Full Day 2 PDF (60 Cards • ₹39)</button>
+              </div>
+            </article>
+
+            <article class="pdf-day-card">
+              <div class="pdf-day-head">
+                <div>
+                  <h3>📅 Day 3: PYQ Traps &amp; Twins</h3>
+                  <div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">Preview: 20 Cards Free • Full Pro: 60 Cards</div>
+                </div>
+                <span class="pdf-badge-pro" id="pdfDay3Badge">👑 PRO ₹39</span>
+              </div>
+              <ul class="pdf-meta-list">
+                <li>High-Yield SSC traps, Bring/Take phrasal verbs &amp; battles</li>
+                <li>Free Sample PDF me har section ke 5-5 cards (20 total)</li>
+                <li>Full 60-card Pro PDF sirf Pro students ke liye unlock hota hai</li>
+              </ul>
+              <div class="pdf-btn-stack">
+                <a class="btn-secondary pdf-dl-link" href="pdfs/VocabNiti-Day-3-Preview.pdf" download="VocabNiti-Day-3-Preview.pdf">📄 Download Free Preview PDF (20 Cards)</a>
+                <button type="button" class="pro-pill-btn" id="dlDay3ProBtn">🔒 Unlock Full Day 3 PDF (60 Cards • ₹39)</button>
+              </div>
+            </article>
+          </div>
+          <p id="pdfDownloadStatus" role="status" style="margin:0.85rem 0 0;font-weight:700;color:var(--brand);"></p>
+        </div>
+      </div>
     </div>
   </div>
 </main>
@@ -989,8 +1095,9 @@ try {
       </ul>
     </div>
     <div class="footer-col">
-      <h2>Interactive Practice</h2>
+      <h2>Interactive Practice &amp; PDFs</h2>
       <ul class="footer-links" role="list">
+        <li><a href="./?tab=pdfs">📄 Day-Wise Printable PDFs</a></li>
         <li><a href="./?tab=mindmaps">Root &amp; Particle Mind-Maps</a></li>
         <li><a href="./?tab=quiz">SSC Trap Hunter &amp; Quiz</a></li>
         <li><a href="./?tab=ows">Dual-Visual Flashcards</a></li>
@@ -1052,7 +1159,7 @@ try {
         <ul style="margin:0;padding-inline-start:1.2rem;display:flex;flex-direction:column;gap:0.32rem;font-size:0.92rem;">
           <li><strong>Account Synced Forever:</strong> Koi password nahi, har device par automatic unlock</li>
           <li><strong>Zero Key-Sharing:</strong> Har 1-Time Code sirf aapke Gmail par bind hota hai</li>
-          <li><strong>All 80+ Locked Pro Cards + Future Days Open</strong></li>
+          <li><strong>All 80+ Locked Pro Cards + Day-Wise Printable Colourful PDFs</strong></li>
           <li><strong>Full SSC Trap Hunter + Rapid Swipe Sprint</strong></li>
         </ul>
         <div class="btn-row" style="margin-top:0.35rem;">
@@ -7492,6 +7599,70 @@ function syncProUI() {
   if (activeBox) activeBox.hidden = !isProUnlocked;
   if (activeEmailLabel && currentAuthUser) activeEmailLabel.textContent = currentAuthUser.email || "";
   if (activeSourceLabel) activeSourceLabel.textContent = isAdminUser ? "Creator Admin Access" : (proSourceLabel === "code" ? "Unique Pro Code Redeemed" : (proSourceLabel === "topmate-auto" ? "Topmate Auto-Verified Pro (₹39)" : "Verified Lifetime Pro (₹39)"));
+
+  const d2Btn = document.getElementById("dlDay2ProBtn");
+  const d3Btn = document.getElementById("dlDay3ProBtn");
+  const d2Badge = document.getElementById("pdfDay2Badge");
+  const d3Badge = document.getElementById("pdfDay3Badge");
+  if (d2Btn) {
+    d2Btn.textContent = isProUnlocked ? "📥 Download Full Day 2 Pro PDF (60 Cards)" : `🔒 Unlock Full Day 2 PDF (60 Cards • ₹${PRO_SETTINGS.priceInr})`;
+    d2Btn.classList.toggle("is-active", isProUnlocked);
+  }
+  if (d3Btn) {
+    d3Btn.textContent = isProUnlocked ? "📥 Download Full Day 3 Pro PDF (60 Cards)" : `🔒 Unlock Full Day 3 PDF (60 Cards • ₹${PRO_SETTINGS.priceInr})`;
+    d3Btn.classList.toggle("is-active", isProUnlocked);
+  }
+  for (const b of [d2Badge, d3Badge]) {
+    if (b) b.textContent = isProUnlocked ? "✅ UNLOCKED" : `👑 PRO ₹${PRO_SETTINGS.priceInr}`;
+  }
+}
+
+async function downloadEncryptedProPdf(binPath, fileName, btn) {
+  if (!isProUnlocked || !currentAuthUser) {
+    openProModal();
+    return;
+  }
+  const statusEl = document.getElementById("pdfDownloadStatus");
+  const origText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "⏳ Decrypting Pro PDF...";
+  if (statusEl) statusEl.textContent = "⏳ Pro verify karke colourful PDF taiyaar ki ja rahi hai...";
+  try {
+    const idToken = await window.__vnAuthActions.getIdToken();
+    const apiBase = window.location.hostname.endsWith("github.io") ? "https://vocabniti.pages.dev" : "";
+    const [keyRes, binRes] = await Promise.all([
+      fetch(`${apiBase}/api/pdf-key`, { method: "POST", headers: { Authorization: `Bearer ${idToken}` } }),
+      fetch(binPath)
+    ]);
+    if (!keyRes.ok) {
+      const errData = await keyRes.json().catch(() => ({}));
+      throw new Error(errData.error || `Server key error (HTTP ${keyRes.status})`);
+    }
+    if (!binRes.ok) throw new Error(`PDF file fetch failed (HTTP ${binRes.status})`);
+    const { keyB64 } = await keyRes.json();
+    const encBuf = new Uint8Array(await binRes.arrayBuffer());
+    const keyBin = Uint8Array.from(atob(keyB64), c => c.charCodeAt(0));
+    const iv = encBuf.slice(0, 12);
+    const cipherData = encBuf.slice(12);
+    const cryptoKey = await crypto.subtle.importKey("raw", keyBin, { name: "AES-GCM" }, false, ["decrypt"]);
+    const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, cipherData);
+    const blobUrl = URL.createObjectURL(new Blob([plainBuf], { type: "application/pdf" }));
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = fileName;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+    if (statusEl) statusEl.textContent = `✅ ${fileName} download ho gayi!`;
+    showToast(`📥 ${fileName} downloaded!`);
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "❌ " + (err && err.message ? err.message : "Download fail hua.");
+    showToast("❌ PDF download fail — dubara Sync Pro karke try karein.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origText;
+  }
 }
 
 window.__vnOnAuthProUpdate = function(payload) {
@@ -8383,7 +8554,7 @@ function selectTab(tabBtn, { focus = false } = {}) {
   const target = tabBtn.dataset.tab; uiState.activeTab = target;
   tabButtons.forEach(b => { const a = b === tabBtn; b.setAttribute("aria-selected", String(a)); b.toggleAttribute("focusgroupstart", a); });
   tabPanels.forEach(p => { if (p.id === `panel-${target}`) { p.hidden = false; p.setAttribute("tabindex","0"); } else { p.hidden = "until-found"; p.removeAttribute("tabindex"); } });
-  sharedFilterBar.hidden = (target === "mindmaps" || target === "quiz");
+  sharedFilterBar.hidden = (target === "mindmaps" || target === "quiz" || target === "pdfs");
   if (focus) tabBtn.focus();
   tabBtn.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
   if (target === "quiz" && !currentQuizItem) renderNextQuizQuestion();
@@ -8500,6 +8671,9 @@ document.getElementById("authPillBtn").addEventListener("click", () => {
 });
 document.getElementById("proTriggerBtn").addEventListener("click", openProModal);
 document.getElementById("bannerProBtn").addEventListener("click", openProModal);
+document.getElementById("bannerPdfBtn").addEventListener("click", () => selectTab(document.getElementById("tab-pdfs")));
+document.getElementById("dlDay2ProBtn").addEventListener("click", (e) => downloadEncryptedProPdf("pdfs/day-2-pro.bin", "VocabNiti-Day-2-Complete-Pro.pdf", e.currentTarget));
+document.getElementById("dlDay3ProBtn").addEventListener("click", (e) => downloadEncryptedProPdf("pdfs/day-3-pro.bin", "VocabNiti-Day-3-Complete-Pro.pdf", e.currentTarget));
 document.getElementById("googleSignInBtn").addEventListener("click", () => handleGoogleLoginClick(false));
 document.getElementById("signOutBtn").addEventListener("click", async () => {
   if (window.__vnAuthActions) {
@@ -8610,6 +8784,10 @@ window.__vnAuthActions = {
   async refreshProStatus() {
     if (!auth.currentUser) throw new Error("Pehle Google Login karein.");
     return await checkProForUser(auth.currentUser, true);
+  },
+  async getIdToken() {
+    if (!auth.currentUser) throw new Error("Pehle Google Login karein.");
+    return await auth.currentUser.getIdToken();
   },
   async redeemCode(rawCode) {
     const user = auth.currentUser;
