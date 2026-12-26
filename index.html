@@ -7656,6 +7656,7 @@ async function downloadEncryptedProPdf(binPath, fileName, btn) {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+    if (window.__vnLogEvent) window.__vnLogEvent("pdf_download", { file_name: fileName, tier: "pro" });
     if (statusEl) statusEl.textContent = `✅ ${fileName} download ho gayi!`;
     showToast(`📥 ${fileName} downloaded!`);
   } catch (err) {
@@ -7683,6 +7684,7 @@ window.__vnOnAuthProUpdate = function(payload) {
 };
 
 function openProModal() {
+  if (window.__vnLogEvent) window.__vnLogEvent("pro_modal_open", { source: uiState.activeTab || "home" });
   const dlg = document.getElementById("proDialog");
   const msg = document.getElementById("proKeyMsg");
   const authMsg = document.getElementById("authStatusMsg");
@@ -8673,7 +8675,16 @@ document.getElementById("authPillBtn").addEventListener("click", () => {
 });
 document.getElementById("proTriggerBtn").addEventListener("click", openProModal);
 document.getElementById("bannerProBtn").addEventListener("click", openProModal);
-document.getElementById("bannerPdfBtn").addEventListener("click", () => selectTab(document.getElementById("tab-pdfs")));
+document.getElementById("bannerPdfBtn").addEventListener("click", () => {
+  if (window.__vnLogEvent) window.__vnLogEvent("pdf_tab_open", { source: "banner" });
+  selectTab(document.getElementById("tab-pdfs"));
+});
+document.addEventListener("click", (e) => {
+  const link = e.target && e.target.closest ? e.target.closest("a.pdf-dl-link") : null;
+  if (link && window.__vnLogEvent) {
+    window.__vnLogEvent("pdf_download", { file_name: link.getAttribute("download") || link.getAttribute("href") || "free.pdf", tier: "free" });
+  }
+});
 document.getElementById("dlDay2ProBtn").addEventListener("click", (e) => downloadEncryptedProPdf("pdfs/day-2-pro.bin", "VocabNiti-Day-2-Complete-Pro.pdf", e.currentTarget));
 document.getElementById("dlDay3ProBtn").addEventListener("click", (e) => downloadEncryptedProPdf("pdfs/day-3-pro.bin", "VocabNiti-Day-3-Complete-Pro.pdf", e.currentTarget));
 document.getElementById("googleSignInBtn").addEventListener("click", () => handleGoogleLoginClick(false));
@@ -8728,11 +8739,30 @@ try {
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAnalytics, isSupported as isAnalyticsSupported, logEvent as fbLogEvent } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {"apiKey":"AIzaSyC72PkI-OTJZUBRBOy55a_6DBPCItSVj_0","authDomain":"vocabniti.firebaseapp.com","projectId":"vocabniti","storageBucket":"vocabniti.firebasestorage.app","messagingSenderId":"60846312309","appId":"1:60846312309:web:575e50f64177f1752ce13c","measurementId":"G-0L96VKTH4J"};
 const app = initializeApp(firebaseConfig);
+let vnAnalytics = null;
+const pendingVnEvents = [];
+window.__vnLogEvent = function(eventName, params = {}) {
+  try {
+    if (vnAnalytics) fbLogEvent(vnAnalytics, eventName, params);
+    else if (pendingVnEvents.length < 25) pendingVnEvents.push([eventName, params]);
+  } catch (_) {}
+};
+isAnalyticsSupported().then((ok) => {
+  if (!ok) return;
+  try {
+    vnAnalytics = getAnalytics(app);
+    while (pendingVnEvents.length) {
+      const [ev, pr] = pendingVnEvents.shift();
+      fbLogEvent(vnAnalytics, ev, pr);
+    }
+  } catch (_) {}
+}).catch(() => {});
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
