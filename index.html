@@ -15349,6 +15349,34 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   updateStatsUI(); updateQuizScoreUI(); renderAllVocabGrids(); showToast("↺ Progress reset!");
 });
 
+function trackSscSiteVisit() {
+  try {
+    const host = location.hostname;
+    if (host !== "siddhantupadhyay80-tech.github.io") return;
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+    const byType = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    const todayIst = `${byType.year}-${byType.month}-${byType.day}`;
+    const key = "ssc_vocab_visit_v1";
+    let prev = null;
+    try { prev = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
+    const uniqueLifetime = !prev || prev.seen !== true;
+    const uniqueToday = !prev || prev.lastDay !== todayIst;
+    try { localStorage.setItem(key, JSON.stringify({ seen: true, lastDay: todayIst })); } catch (_) {}
+    fetch("https://vocabniti.pages.dev/api/stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ site: "ssc-vocab-site", uniqueToday, uniqueLifetime }),
+      keepalive: true,
+      mode: "cors"
+    }).catch(() => {});
+  } catch (_) {}
+}
+
 initPreferences();
 populateBatchDropdown();
 updateStatsUI();
@@ -15428,6 +15456,7 @@ try {
   if (tBtn) selectTab(tBtn);
   if (qp.get("unlock") === "1" && !isProUnlocked) openProModal();
 } catch (_) {}
+trackSscSiteVisit();
 </script>
 
 <script type="module">
@@ -15456,6 +15485,33 @@ isAnalyticsSupported().then((ok) => {
     }
   } catch (_) {}
 }).catch(() => {});
+(function trackVocabVisit() {
+  try {
+    const host = location.hostname;
+    if (!host || host === "localhost" || host === "127.0.0.1" || location.protocol === "file:") return;
+    if (/^([a-z0-9-]+\.)?vocabniti\.pages\.dev$/i.test(host) && host !== "vocabniti.pages.dev") return;
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+    const byType = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    const todayIst = byType.year + "-" + byType.month + "-" + byType.day;
+    const key = "vn_visit_state_v1";
+    let prev = null;
+    try { prev = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
+    const uniqueLifetime = !prev || prev.seen !== true;
+    const uniqueToday = !prev || prev.lastDay !== todayIst;
+    try { localStorage.setItem(key, JSON.stringify({ seen: true, lastDay: todayIst })); } catch (_) {}
+    fetch("/api/stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ site: "vocabniti", uniqueToday, uniqueLifetime }),
+      keepalive: true
+    }).catch(() => {});
+  } catch (_) {}
+})();
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();

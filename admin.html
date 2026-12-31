@@ -178,6 +178,168 @@ service cloud.firestore {
       <div class="stat-tile"><div class="stat-label">Vocab Cards</div><div class="stat-val">480</div></div>
     </section>
 
+    <style>
+      .stat-sub { margin-block-start: 0.25rem; font-size: 0.78rem; opacity: 0.78; font-weight: 600; }
+      .traffic-panel {
+        margin-block: 1.25rem 1.5rem;
+        padding: 1.15rem;
+        border-radius: 16px;
+        border: 1px solid color-mix(in srgb, CanvasText 16%, transparent);
+        background: color-mix(in srgb, Canvas 96%, CanvasText 4%);
+      }
+      .traffic-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        margin-block-end: 0.9rem;
+      }
+      .traffic-head h2 { margin: 0; font-size: 1.1rem; font-weight: 800; }
+      .traffic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+      .traffic-badge {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0.28rem 0.7rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, Canvas 88%, CanvasText 12%);
+        border: 1px solid color-mix(in srgb, CanvasText 16%, transparent);
+      }
+      .traffic-refresh-btn {
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 0.42rem 0.85rem;
+        border-radius: 10px;
+        border: 1.5px solid #6366f1;
+        background: color-mix(in srgb, #6366f1 16%, transparent);
+        color: inherit;
+        cursor: pointer;
+      }
+      .traffic-refresh-btn:disabled { opacity: 0.6; cursor: wait; }
+      .traffic-table-wrapper {
+        overflow: auto;
+        max-inline-size: 100%;
+        max-block-size: min(420px, 65vh);
+        margin-block-start: 1rem;
+        border-radius: 12px;
+        border: 1px solid color-mix(in srgb, CanvasText 16%, transparent);
+        container-type: inline-size;
+      }
+      .traffic-table-wrapper:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+      .traffic-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.88rem;
+        --label-1: "Date (IST)";
+        --label-2: "VocabNiti Unique";
+        --label-3: "VocabNiti Views";
+        --label-4: "SSC Visual Unique";
+        --label-5: "SSC Visual Views";
+        --label-6: "All Sites Unique";
+      }
+      .traffic-table caption {
+        text-align: start;
+        font-weight: 700;
+        font-size: 0.86rem;
+        padding: 0.6rem 0.8rem;
+        background: color-mix(in srgb, Canvas 94%, CanvasText 6%);
+        border-block-end: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
+      }
+      .traffic-table th, .traffic-table td {
+        padding: 0.58rem 0.78rem;
+        border-block-end: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+        text-align: start;
+        white-space: nowrap;
+      }
+      .traffic-table thead {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: color-mix(in srgb, Canvas 90%, CanvasText 10%);
+      }
+      .traffic-table tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background: color-mix(in srgb, Canvas 97%, CanvasText 3%);
+        font-weight: 700;
+      }
+      @container (width < 600px) {
+        .traffic-table, .traffic-table thead, .traffic-table tbody, .traffic-table tr, .traffic-table th, .traffic-table td { display: block; }
+        .traffic-table thead { display: none; }
+        .traffic-table tr {
+          margin: 0.65rem;
+          border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+          border-radius: 10px;
+          overflow: hidden;
+        }
+        .traffic-table tbody th {
+          position: sticky;
+          inset-block-start: 0;
+          z-index: 2;
+          background: color-mix(in srgb, Canvas 90%, CanvasText 10%);
+        }
+        .traffic-table td { display: flex; justify-content: space-between; gap: 0.75rem; }
+        .traffic-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; opacity: 0.8; }
+        .traffic-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; opacity: 0.8; }
+        .traffic-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; opacity: 0.8; }
+        .traffic-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; opacity: 0.8; }
+        .traffic-table td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 700; opacity: 0.8; }
+      }
+    </style>
+
+    <section class="traffic-panel" aria-label="Live website visitor counter">
+      <div class="traffic-head">
+        <h2>📊 Live Website Visitors (IST)</h2>
+        <div class="traffic-actions">
+          <span class="traffic-badge" id="trafficStatusBadge">Waiting for data…</span>
+          <button type="button" class="traffic-refresh-btn" id="refreshTrafficBtn">↻ Refresh Counter</button>
+        </div>
+      </div>
+      <div class="stats-grid" aria-label="Live visitor statistics">
+        <div class="stat-tile">
+          <div class="stat-label">Today Visitors (VocabNiti)</div>
+          <div class="stat-val" id="statVnTodayUnique">0</div>
+          <div class="stat-sub" id="statVnTodayViews">0 views today</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Total Visitors (VocabNiti)</div>
+          <div class="stat-val" id="statVnTotalUnique">0</div>
+          <div class="stat-sub" id="statVnTotalViews">0 lifetime views</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Today Visitors (SSC Visual)</div>
+          <div class="stat-val" id="statSscTodayUnique">0</div>
+          <div class="stat-sub" id="statSscTodayViews">0 views today</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Total Visitors (All Sites)</div>
+          <div class="stat-val" id="statAllTotalUnique">0</div>
+          <div class="stat-sub" id="statAllTotalViews">0 combined views</div>
+        </div>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="trafficTableCaption" class="traffic-table-wrapper">
+        <table class="traffic-table">
+          <caption id="trafficTableCaption">Daily Website Visitors (Asia/Kolkata — Last 30 Days)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date (IST)</th>
+              <th scope="col">VocabNiti Unique</th>
+              <th scope="col">VocabNiti Views</th>
+              <th scope="col">SSC Visual Unique</th>
+              <th scope="col">SSC Visual Views</th>
+              <th scope="col">Total Unique</th>
+            </tr>
+          </thead>
+          <tbody id="trafficTableBody">
+            <tr><th scope="row">—</th><td colspan="5">Loading live visitor stats…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="action-grid">
       <article class="card">
         <h2 style="margin:0;font-size:1.15rem;">✅ 1-Click Student Gmail Approve</h2>
@@ -452,7 +614,104 @@ function renderCodesTable() {
   }
 }
 
+function formatIstDayLabel(dayIso, todayIst) {
+  let label = dayIso;
+  try {
+    if (typeof Temporal !== "undefined" && Temporal.PlainDate) {
+      label = Temporal.PlainDate.from(dayIso).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    } else {
+      const parts = String(dayIso || "").split("-").map(Number);
+      if (parts.length === 3 && parts.every(Number.isFinite)) {
+        label = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })
+          .format(new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])));
+      }
+    }
+  } catch (_) {}
+  return dayIso === todayIst ? label + " (Today)" : label;
+}
+
+function renderTrafficStats(payload) {
+  const vn = payload?.summary?.vocabniti || {};
+  const ssc = payload?.summary?.sscVocabSite || {};
+  const all = payload?.summary?.combined || {};
+  $("statVnTodayUnique").textContent = String(vn.todayUnique ?? 0);
+  $("statVnTodayViews").textContent = String(vn.todayViews ?? 0) + " views today";
+  $("statVnTotalUnique").textContent = String(vn.totalUnique ?? 0);
+  $("statVnTotalViews").textContent = String(vn.totalViews ?? 0) + " lifetime views";
+  $("statSscTodayUnique").textContent = String(ssc.todayUnique ?? 0);
+  $("statSscTodayViews").textContent = String(ssc.todayViews ?? 0) + " views today";
+  $("statAllTotalUnique").textContent = String(all.totalUnique ?? 0);
+  $("statAllTotalViews").textContent = String(all.totalViews ?? 0) + " combined views";
+  const nowTime = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date());
+  $("trafficStatusBadge").textContent = "IST " + (payload?.todayIst || "") + " • Updated " + nowTime;
+
+  const tbody = $("trafficTableBody");
+  const rows = Array.isArray(payload?.daily) ? payload.daily : [];
+  if (!rows.length) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = payload?.todayIst || "Today";
+    const td = document.createElement("td");
+    td.colSpan = 5;
+    td.textContent = "No visits recorded yet — live tracking started now.";
+    tr.append(th, td);
+    tbody.replaceChildren(tr);
+    return;
+  }
+
+  const rowEls = rows.map((r) => {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = formatIstDayLabel(r.dayIst, payload.todayIst);
+    const vals = [
+      r.vocabniti?.unique ?? 0,
+      r.vocabniti?.views ?? 0,
+      r.sscVocabSite?.unique ?? 0,
+      r.sscVocabSite?.views ?? 0,
+      r.combined?.unique ?? 0
+    ];
+    const cells = vals.map((val) => {
+      const td = document.createElement("td");
+      td.textContent = String(val);
+      return td;
+    });
+    tr.append(th, ...cells);
+    return tr;
+  });
+  tbody.replaceChildren(...rowEls);
+}
+
+async function loadTrafficStats() {
+  const badge = $("trafficStatusBadge");
+  const btn = $("refreshTrafficBtn");
+  if (btn) btn.disabled = true;
+  try {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Sign in required");
+    const idToken = await user.getIdToken();
+    const res = await fetch("/api/stats", {
+      headers: { Authorization: "Bearer " + idToken },
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.error || ("HTTP " + res.status));
+    renderTrafficStats(data);
+  } catch (err) {
+    if (badge) badge.textContent = "⚠️ " + (err?.message || "Traffic load failed");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+if ($("refreshTrafficBtn")) {
+  $("refreshTrafficBtn").addEventListener("click", () => { loadTrafficStats(); });
+}
+
 async function loadAllData() {
+  loadTrafficStats();
   try {
     const [gSnap, cSnap] = await Promise.all([
       getDocs(collection(db, "pro_grants")),

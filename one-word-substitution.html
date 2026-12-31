@@ -66,6 +66,36 @@ try {
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0L96VKTH4J"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0L96VKTH4J');</script>
+<script>
+(function trackStaticVisit() {
+  try {
+    var host = location.hostname;
+    if (!host || host === "localhost" || host === "127.0.0.1" || location.protocol === "file:") return;
+    if (/^([a-z0-9-]+\.)?vocabniti\.pages\.dev$/i.test(host) && host !== "vocabniti.pages.dev") return;
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+    var byType = {};
+    for (var i = 0; i < parts.length; i++) byType[parts[i].type] = parts[i].value;
+    var todayIst = byType.year + "-" + byType.month + "-" + byType.day;
+    var key = "vn_visit_state_v1";
+    var prev = null;
+    try { prev = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
+    var uniqueLifetime = !prev || prev.seen !== true;
+    var uniqueToday = !prev || prev.lastDay !== todayIst;
+    try { localStorage.setItem(key, JSON.stringify({ seen: true, lastDay: todayIst })); } catch (_) {}
+    fetch("/api/stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ site: "vocabniti", uniqueToday: uniqueToday, uniqueLifetime: uniqueLifetime }),
+      keepalive: true
+    }).catch(function () {});
+  } catch (_) {}
+})();
+</script>
 </head>
 <body>
 <header class="top-bar">
