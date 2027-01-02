@@ -626,6 +626,43 @@ try {
   .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
   .btn-danger { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad-border); border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.9rem; font-weight: 700; }
   .toast { position: fixed; inset-block-end: 1.25rem; inset-inline-start: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 0.65rem 1.25rem; border-radius: 999px; font-size: 0.94rem; font-weight: 700; box-shadow: var(--shadow-md); z-index: 90; pointer-events: none; }
+  .pdf-lib-intro {
+    border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; margin-block-end: 1.15rem;
+    background: linear-gradient(135deg, light-dark(#eef2ff, #1e1b4b), light-dark(#fff7ed, #2b1806));
+    border: 1.5px solid var(--border-strong);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem;
+  }
+  .pdf-lib-intro h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+  .pdf-lib-intro p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+  .pdf-lib-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1.1rem;
+  }
+  .pdf-day-card {
+    background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1.25rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.78rem;
+  }
+  .pdf-day-card.is-free-highlight { border-color: var(--ok-border); }
+  .pdf-day-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.65rem; }
+  .pdf-day-head h3 { margin: 0; font-size: 1.14rem; font-weight: 800; }
+  .pdf-badge-free {
+    background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border);
+    border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+  }
+  .pdf-meta-list {
+    margin: 0; padding-inline-start: 1.15rem; color: var(--text-muted); font-size: 0.9rem;
+    display: flex; flex-direction: column; gap: 0.28rem;
+  }
+  .pdf-btn-stack { display: flex; flex-direction: column; gap: 0.5rem; margin-block-start: auto; padding-block-start: 0.35rem; }
+  .pdf-btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: auto; padding-block-start: 0.35rem; }
+  .pdf-dl-link {
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+    text-align: center;
+  }
+  .pdf-btn-row .pdf-dl-link { flex: 1 1 190px; }
+  .pdf-view-link {
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    text-align: center; flex: 0 0 auto;
+  }
 
   @media print {
     .site-header, .filter-bar, .card-foot, .update-banner, .tablist, .reveal-wrap, .term-tools { display: none !important; }
@@ -694,40 +731,9 @@ try {
     box-shadow: 0 2px 6px rgba(15,23,42,0.08);
   }
   .google-btn:hover { background: #f8fafc; border-color: #4f46e5; }
-  .pdf-lib-intro {
-    border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; margin-block-end: 1.15rem;
-    background: linear-gradient(135deg, light-dark(#eef2ff, #1e1b4b), light-dark(#fff7ed, #2b1806));
-    border: 1.5px solid var(--border-strong);
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem;
-  }
-  .pdf-lib-intro h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
-  .pdf-lib-intro p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
-  .pdf-lib-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1.1rem;
-  }
-  .pdf-day-card {
-    background: var(--bg-elev); border: 1.5px solid var(--border); border-radius: var(--radius-lg);
-    padding: 1.25rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.78rem;
-  }
-  .pdf-day-card.is-free-highlight { border-color: var(--ok-border); }
-  .pdf-day-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.65rem; }
-  .pdf-day-head h3 { margin: 0; font-size: 1.14rem; font-weight: 800; }
-  .pdf-badge-free {
-    background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border);
-    border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
-  }
   .pdf-badge-pro {
     background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
     border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
-  }
-  .pdf-meta-list {
-    margin: 0; padding-inline-start: 1.15rem; color: var(--text-muted); font-size: 0.9rem;
-    display: flex; flex-direction: column; gap: 0.28rem;
-  }
-  .pdf-btn-stack { display: flex; flex-direction: column; gap: 0.5rem; margin-block-start: auto; padding-block-start: 0.35rem; }
-  .pdf-dl-link {
-    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-    text-align: center;
   }
   .field-hint { font-size: 0.84rem; color: var(--text-muted); margin: 0; }
   input:user-invalid { border-color: var(--bad) !important; }
@@ -1021,7 +1027,6 @@ try {
           </div>
         </div>
       </div>
-
       <div role="tabpanel" id="panel-pdfs" aria-labelledby="tab-pdfs" hidden="until-found">
         <div class="panel-inner">
           <section class="pdf-lib-intro">
